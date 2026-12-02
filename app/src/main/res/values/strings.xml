@@ -27,7 +27,7 @@
     <string name="branch_chain_label">سلسلة المتاجر</string>
     <string name="edit_branch">تعديل الفرع</string>
     <string name="delete_branch">حذف الفرع</string>
-    <string name="branch_name_hint">اسم الفرع، مثلاً: فرع المعادي</string>
+    <string name="branch_name_hint">اسم منطقة الفرع، مثلاً: فرع زيزينيا</string>
     <string name="branch_name">اسم الفرع</string>
     <string name="save">حفظ</string>
     <string name="cancel">إلغاء</string>
