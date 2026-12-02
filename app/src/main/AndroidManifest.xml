@@ -5,8 +5,8 @@
      أهم حاجة ممكن تتعدل فيه: اسم التطبيق (من strings.xml)، وإضافة Activity جديدة لازم تتسجل هنا. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- إذن الإشعارات: لازم في Android 13+ عشان إشعار الصلاحية يظهر.
-         التطبيق بيطلبه بشكل لطيف من الإعدادات، مش إجباري وقت التشغيل. -->
+    <!-- إذن الإشعارات: لازم في Android 13+ لإشعار "أهلاً" المحلي المخفي
+         (الضغطة المطوّلة على صورة صاحب التطبيق). بيتطلب وقتها بس. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- application: إعدادات التطبيق كله.
@@ -59,7 +59,7 @@
         <activity
             android:name=".ui.CalculatorActivity"
             android:launchMode="singleTask" />
-        <!-- SettingsActivity: الإعدادات وإدارة الفروع والإشعارات.
+        <!-- SettingsActivity: الإعدادات وإدارة الفروع.
              launchMode="singleTask": نسخة واحدة بس — زي الحاسبة بالظبط. -->
         <activity
             android:name=".ui.SettingsActivity"

@@ -5,6 +5,7 @@
 
 package com.savola.shelf.data;
 
+import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
@@ -44,6 +45,14 @@ public class PriceLog {
      * عشان نعرف هل السطر ده بتاع النهاردة ولا أمس ولا قبل كده.
      */
     public long timestamp;
+
+    /** هل السطر ده سعر عرض (true) ولا سعر أساسي (false). */
+    @ColumnInfo(defaultValue = "0")
+    public boolean isOffer;
+
+    /** لو سعر عرض: آخر يوم صلاحية للعرض (بداية اليوم بالميللي ثانية)، غير كده 0. */
+    @ColumnInfo(defaultValue = "0")
+    public long offerExpiry;
 
     /** كونستركتور فاضي: Room محتاجاه عشان يبني الكائن لما يقرا من قاعدة البيانات. */
     public PriceLog() {

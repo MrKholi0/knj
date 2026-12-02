@@ -2,21 +2,27 @@
 // الملف ده بيعمل إيه: كلاس التهيئة الرئيسي للتطبيق، بيشتغل مرة واحدة أول ما التطبيق يفتح
 // (قبل أي Activity)، وبيجهّز كل حاجة محتاجاها باقي الشاشات.
 // بيتكلم مع مين: مع AppDatabase (قاعدة البيانات)، وPresetData (بيانات البداية)،
-// وExpiryWorker (جدولة إشعار الصلاحية)، وPrefs (بيعرف هل عملنا Seed قبل كده ولا لأ).
+// وPrefs (بيعرف هل عملنا Seed قبل كده ولا لأ).
 // أهم حاجة ممكن تتعدل فيه: مفيش حاجة هنا بتتعدل كتير، بس لو حبيت تلغي إشعار الصلاحية
 // امسح سطر schedule، ولو حبيت تلغي بيانات البداية امسح بلوك الـ Seed.
-// ✏️ هنا تلغي إشعار الصلاحية: امسح سطر ExpiryWorker.schedule(this) من onCreate.
 
 package com.savola.shelf;
 
 import android.app.Application;
+import android.app.NotificationManager;
+import android.os.Build;
+
+import androidx.work.WorkManager;
+import android.app.NotificationManager;
+import android.os.Build;
+
+import androidx.work.WorkManager;
 import android.content.Context;
 
 import com.savola.shelf.data.AppDatabase;
 import com.savola.shelf.data.Prefs;
 import com.savola.shelf.data.PresetData;
 import com.savola.shelf.util.LocaleHelper;
-import com.savola.shelf.work.ExpiryWorker;
 
 /**
  * كلاس التطبيق (Application).
@@ -51,11 +57,17 @@ public class App extends Application {
     public void onCreate() {
         super.onCreate();
 
-        // 1) إنشاء قناة إشعار الصلاحية (لو موجودة أصلاً مفيش مشكلة، أندرويد بيتجاهل التكرار).
-        ExpiryWorker.createChannel(this);
-
-        // 2) جدولة فحص الصلاحية كل 24 ساعة (KEEP يعني لو متجدولة قبل كده سيبها زي ما هي).
-        ExpiryWorker.schedule(this);
+        // نظام الإشعارات القديم (فحص الصلاحية كل 24 ساعة) اتشال. ننضّف اللي كان
+        // متسجّل عند اللي حدّثوا من نسخة قديمة: نلغي المهمة الدورية ونمسح القناة القديمة
+        // (آمن لو مش موجودين).
+        WorkManager.getInstance(this).cancelUniqueWork("expiry-check");
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager nm =
+                    (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (nm != null) {
+                nm.deleteNotificationChannel("expiry_channel");
+            }
+        }
 
         // 3) ملء بيانات البداية مرة واحدة بس عند أول تشغيل، واستبدال كتالوج
         // المنتجات لو إصداره قديم (شوف PresetData.CATALOG_VERSION).

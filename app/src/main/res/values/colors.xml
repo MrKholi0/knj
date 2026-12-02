@@ -79,6 +79,7 @@
     <!-- credits_role_text: لون سطر "صاحب التطبيق" على كارت الـ Credits الغامق (تركوازي فاتح). -->
     <color name="credits_role_text">#A7E8DC</color>
     <!-- warn_bg: خلفية كهرماني فاتح (مثلاً "ينتهي النهاردة"). -->
+    <color name="label_warn_text">#8A4B00</color>
     <color name="warn_bg">#FFF3E0</color>
 
     <!-- ألوان شاشة الافتتاح (Splash — من v7.8): -->

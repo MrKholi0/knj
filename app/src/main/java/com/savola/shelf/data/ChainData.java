@@ -131,6 +131,14 @@ public final class ChainData {
      * @param chain الاسم اللي المستخدم اختاره (من الـ RadioButtons).
      * @return الاسم زي ما هو لو معروف، أو "تجزئة" لو null أو مش معروف.
      */
+    /**
+     * هل لوجو السلسلة فاتح (أبيض) ومحتاج خلفية غامقة عشان يبان؟
+     * لوجو بيت الجملة أبيض، فبيتحط على مربع غامق، وباقي اللوجوهات على مربع أبيض.
+     */
+    public static boolean needsDarkLogoTile(String chain) {
+        return "بيت الجملة".equals(chain);
+    }
+
     public static String normalize(String chain) {
         if (chain != null && CHAINS.contains(chain)) {
             return chain;

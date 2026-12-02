@@ -6,6 +6,7 @@
 
 package com.savola.shelf.data;
 
+import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 
@@ -45,6 +46,25 @@ public class ProductState {
      * وبيبعت إشعار لما المنتج يبقى فاضل له 7 أيام أو أقل.
      */
     public long expiryDate;
+
+    /**
+     * سعر العرض (آخر سعر عرض اتسجّل) بالجنيه، 0 = مفيش عرض اتسجّل.
+     * السعر الأساسي بيفضل في currentPrice ومبيتمسحش أبداً، وسعر العرض
+     * بيفضل محفوظ حتى بعد ما العرض ينتهي (شوف Pricing.java).
+     */
+    @ColumnInfo(defaultValue = "0")
+    public int offerPrice;
+
+    /**
+     * آخر يوم صلاحية للعرض (بداية اليوم بالميللي ثانية، بتوقيت الموبايل).
+     * العرض ساري طول اليوم ده، وبعده السعر بيرجع للأساسي أوتوماتيك
+     * (بالمقارنة بتاريخ الموبايل وقت العرض — من غير أي Timer). 0 = مفيش عرض.
+     */
+    @ColumnInfo(defaultValue = "0")
+    public long offerExpiry;
+
+    /** ملاحظات المنتج (نص حر) الخاصة بالمنتج ده في الفرع ده. null = مفيش ملاحظات. */
+    public String notes;
 
     /** كونستركتور فاضي: Room محتاجاه عشان يبني الكائن لما يقرا من قاعدة البيانات. */
     public ProductState() {

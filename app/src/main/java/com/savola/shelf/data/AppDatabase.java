@@ -30,7 +30,7 @@ import java.util.concurrent.Executors;
 @Database(
         entities = {Branch.class, Category.class, ProductType.class,
                 Product.class, ProductState.class, PriceLog.class},
-        version = 3,
+        version = 4,
         exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -93,6 +93,22 @@ public abstract class AppDatabase extends RoomDatabase {
     };
 
     /**
+     * الترحيل 3 → 4: أنواع الأسعار (أساسي / عرض) وملاحظات المنتج.
+     * بس بنضيف أعمدة جديدة (ALTER TABLE ADD COLUMN) — مفيش حذف ولا إعادة بناء جداول،
+     * فكل البيانات القديمة (الأسعار والتواريخ والسجل) بتفضل زي ما هي.
+     */
+    static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override
+        public void migrate(SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE product_states ADD COLUMN offerPrice INTEGER NOT NULL DEFAULT 0");
+            db.execSQL("ALTER TABLE product_states ADD COLUMN offerExpiry INTEGER NOT NULL DEFAULT 0");
+            db.execSQL("ALTER TABLE product_states ADD COLUMN notes TEXT");
+            db.execSQL("ALTER TABLE price_logs ADD COLUMN isOffer INTEGER NOT NULL DEFAULT 0");
+            db.execSQL("ALTER TABLE price_logs ADD COLUMN offerExpiry INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
+    /**
      * Thread مخصص لشغل قاعدة البيانات (4 Threads في نفس الوقت كحد أقصى).
      * كل قراءة وكتابة في قاعدة البيانات لازم تتم عليه (أو على أي Background thread)،
      * وممنوع منعاً باتاً تنادي الـ DAO من الـ Main thread.
@@ -145,7 +161,7 @@ public abstract class AppDatabase extends RoomDatabase {
                             // يعني كل الأسعار والتواريخ اللي المستخدم سجّلها هتضيع.
                             // عشان كده أي تغيير في الجداول لازم يبقى ليه Migration
                             // مكتوبة فوق (زي MIGRATION_1_2)، والسطر ده مجرد أمان أخير.
-                            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                             .fallbackToDestructiveMigration()
                             .build();
                 }

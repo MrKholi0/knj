@@ -71,6 +71,44 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
     /**
      * ينشئ ViewHolder جديد (صف صنف فاضي) لما الـ RecyclerView يحتاجه.
      */
+    private RecyclerView attachedRecycler;
+
+    @Override
+    public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+        attachedRecycler = recyclerView;
+    }
+
+    @Override
+    public void onDetachedFromRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onDetachedFromRecyclerView(recyclerView);
+        attachedRecycler = null;
+    }
+
+    /**
+     * ارتفاع الكارت: المساحة المتاحة مقسومة بالتساوي على عدد الكروت (بحد أدنى 88dp
+     * وأقصى 180dp)، عشان الكروت تملا الشاشة من غير فراغ ضايع تحتها.
+     */
+    private void fitCardHeight(View itemView) {
+        if (attachedRecycler == null || getItemCount() == 0) {
+            return;
+        }
+        int total = attachedRecycler.getHeight()
+                - attachedRecycler.getPaddingTop() - attachedRecycler.getPaddingBottom();
+        if (total <= 0) {
+            return;
+        }
+        float density = itemView.getResources().getDisplayMetrics().density;
+        int margins = (int) (16 * density);
+        int each = total / getItemCount() - margins;
+        int h = Math.max((int) (88 * density), Math.min(each, (int) (180 * density)));
+        ViewGroup.LayoutParams lp = itemView.getLayoutParams();
+        if (lp != null && lp.height != h) {
+            lp.height = h;
+            itemView.setLayoutParams(lp);
+        }
+    }
+
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -86,6 +124,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         final Category category = categories.get(position);
+        fitCardHeight(holder.itemView);
         holder.categoryName.setText(category.name);
         // التلميح بيتخبى عمداً: النصان المقترحان ("له أنواع" / "منتجات مباشرة")
         // مش موجودين في strings.xml، وممنوع نكتب نص عربي مباشرة في الكود.

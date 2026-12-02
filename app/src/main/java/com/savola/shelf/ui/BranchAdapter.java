@@ -150,12 +150,29 @@ public class BranchAdapter extends RecyclerView.Adapter<BranchAdapter.ViewHolder
         // فكل فرع حدوده بلون سلسلته من غير ما اللون يبقى صارخ.
         int chainColor = ContextCompat.getColor(holder.itemView.getContext(),
                 ChainData.getColorRes(chain));
-        int lightBorder = ColorUtils.blendARGB(chainColor, android.graphics.Color.WHITE,
-                BORDER_LIGHTNESS);
-        holder.card.setStrokeColor(lightBorder);
 
-        // زرارا التعديل والحذف: بيظهروا بس للكارت اللي اتعمل عليه ضغطة مطوّلة،
-        // ولو الشاشة أصلاً مش سامحة بالأزرار (showActions=false) مبيظهروش أبداً.
+        // الكارت بياخد لونه الأساسي من لون لوجو السلسلة، واللون ده بيتحط خلفية للكارت.
+        holder.card.setCardBackgroundColor(chainColor);
+        holder.card.setStrokeColor(chainColor);
+
+        // لون النص والأيقونات: الأبيض أو الغامق حسب الأوضح (أعلى تباين) على لون الكارت.
+        int darkText = 0xFF101828;
+        int onCard = ColorUtils.calculateContrast(android.graphics.Color.WHITE, chainColor)
+                >= ColorUtils.calculateContrast(darkText, chainColor)
+                ? android.graphics.Color.WHITE : darkText;
+        holder.branchName.setTextColor(onCard);
+        holder.chainText.setTextColor(onCard);
+        android.content.res.ColorStateList tint = android.content.res.ColorStateList.valueOf(onCard);
+        holder.editButton.setImageTintList(tint);
+        holder.deleteButton.setImageTintList(tint);
+        holder.chevron.setImageTintList(tint);
+
+        // اللوجو جوه مربع بخلفية واضحة التباين: أبيض، أو غامق للوجو الأبيض.
+        android.graphics.drawable.GradientDrawable tile = new android.graphics.drawable.GradientDrawable();
+        tile.setColor(ChainData.needsDarkLogoTile(chain) ? 0xFF263238 : android.graphics.Color.WHITE);
+        tile.setCornerRadius(holder.itemView.getResources().getDisplayMetrics().density * 14f);
+        holder.chainLogo.setBackground(tile);
+
         boolean actionsVisible = showActions && actionsVisiblePosition == position;
         holder.editButton.setVisibility(actionsVisible ? View.VISIBLE : View.GONE);
         holder.deleteButton.setVisibility(actionsVisible ? View.VISIBLE : View.GONE);
@@ -217,6 +234,7 @@ public class BranchAdapter extends RecyclerView.Adapter<BranchAdapter.ViewHolder
         final TextView chainText;
         /** صورة لوجو سلسلة المتاجر. */
         final ImageView chainLogo;
+        final ImageView chevron;
         /** زرار تعديل الفرع (مخفي، بيظهر بالضغط المطوّل). */
         final ImageButton editButton;
         /** زرار حذف الفرع (مخفي، بيظهر بالضغط المطوّل). */
@@ -228,6 +246,7 @@ public class BranchAdapter extends RecyclerView.Adapter<BranchAdapter.ViewHolder
             branchName = itemView.findViewById(R.id.branchName);
             chainText = itemView.findViewById(R.id.chainText);
             chainLogo = itemView.findViewById(R.id.chainLogo);
+            chevron = itemView.findViewById(R.id.chevron);
             editButton = itemView.findViewById(R.id.editButton);
             deleteButton = itemView.findViewById(R.id.deleteButton);
         }

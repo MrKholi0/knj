@@ -202,35 +202,6 @@
                 android:text="@string/add_branch"
                 android:textColor="@color/white" />
 
-            <!-- Section: الإشعارات -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_24"
-                android:text="@string/notifications"
-                android:textColor="@color/primary"
-                android:textSize="@dimen/text_section"
-                android:textStyle="bold" />
-
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/notificationSwitch"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_16"
-                android:minHeight="@dimen/touch_target"
-                android:text="@string/enable_notifications"
-                android:textColor="@color/on_surface" />
-
-            <Button
-                android:id="@+id/testNotificationButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_16"
-                android:backgroundTint="@color/primary"
-                android:minHeight="@dimen/touch_target"
-                android:text="@string/test_notification"
-                android:textColor="@color/white" />
-
             <!-- Section: عن التطبيق -->
             <TextView
                 android:layout_width="wrap_content"
@@ -258,27 +229,6 @@
                 android:layout_marginTop="@dimen/space_8"
                 android:textColor="@color/on_surface_variant"
                 android:textSize="@dimen/text_secondary" />
-
-            <!-- Section: تصدير نسخة احتياطية (اختياري) -->
-            <Button
-                android:id="@+id/exportButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_24"
-                android:backgroundTint="@color/primary"
-                android:minHeight="@dimen/touch_target"
-                android:text="@string/export_backup"
-                android:textColor="@color/white" />
-
-            <!-- آخر نسخة احتياطية ناجحة — الكود بيملاه (أو "لم يتم التصدير بعد"). -->
-            <TextView
-                android:id="@+id/lastBackupText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginTop="@dimen/space_8"
-                android:textColor="@color/on_surface_variant"
-                android:textSize="@dimen/text_small" />
 
         </LinearLayout>
     </ScrollView>

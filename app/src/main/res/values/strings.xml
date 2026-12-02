@@ -49,7 +49,7 @@
     <string name="production_date">تاريخ الإنتاج</string>
     <string name="expiry_date">تاريخ الانتهاء</string>
     <!-- سطر تحت تاريخ الانتهاء: بيوضح إن التاريخ اتحسب تلقائياً من الإنتاج + مدة الصلاحية. -->
-    <string name="shelf_life_info">يُحسب تلقائياً: تاريخ الإنتاج + %1$d يوم (مدة صلاحية المنتج)</string>
+    <string name="shelf_life_info">يُحسب تلقائياً: تاريخ الإنتاج + %1$s (مدة صلاحية المنتج)</string>
     <string name="not_set">غير مسجّل</string>
     <string name="days_left">متبقي %1$d يوم</string>
     <string name="expired">منتهي</string>
@@ -88,24 +88,11 @@
 
     <!-- الإعدادات -->
     <string name="manage_branches">إدارة الفروع</string>
-    <string name="notifications">الإشعارات</string>
-    <string name="enable_notifications">تفعيل إشعارات الصلاحية</string>
-    <string name="test_notification">جرّب الإشعار الآن</string>
-    <string name="notification_test_sent">تم إرسال إشعار تجريبي، شوف شريط الإشعارات</string>
-    <string name="notification_permission_needed">فعّل إذن الإشعارات من إعدادات الموبايل عشان التنبيه يوصلك</string>
     <string name="about_app">عن التطبيق</string>
     <string name="app_version">رقم النسخة: %1$s</string>
     <string name="credits">Savola Shelf — تطبيق لتسجيل أسعار المنتجات في الفروع، يعمل بدون إنترنت.</string>
-    <string name="export_backup">تصدير نسخة احتياطية</string>
-    <string name="export_done">تم التصدير</string>
-    <string name="export_failed">تعذّر التصدير</string>
 
     <!-- إشعار الصلاحية -->
-    <string name="expiry_channel_name">تنبيهات الصلاحية</string>
-    <string name="expiry_channel_desc">تنبيه لما منتج يقرب ينتهي خلال 7 أيام</string>
-    <string name="expiry_notification_title">منتجات قربت تنتهي (%1$d)</string>
-    <string name="expiry_notification_text">%1$s وغيرها في %2$s</string>
-    <string name="expiry_notification_single">%1$s في %2$s</string>
 
     <!-- عملة -->
     <string name="currency">ج.م</string>
@@ -125,8 +112,6 @@
     <string name="dialog_edit_branch">تعديل اسم الفرع</string>
     <string name="branch_saved">تم حفظ الفرع</string>
     <string name="branch_deleted">تم حذف الفرع</string>
-    <string name="notification_on">الإشعارات مفعّلة</string>
-    <string name="notification_off">الإشعارات متوقفة</string>
 
     <!-- رجوع / تغيير (زرار الرجوع في التفاصيل وزرار تغيير تاريخ الإنتاج). -->
     <string name="back">رجوع</string>
@@ -152,6 +137,28 @@
     <string name="last_update_yesterday">آخر تحديث أمس</string>
     <string name="last_update_date">آخر تحديث %1$s</string>
     <!-- سطر آخر نسخة احتياطية تحت زرار التصدير. -->
-    <string name="last_backup">آخر نسخة احتياطية: %1$s</string>
-    <string name="no_backup_yet">لم يتم التصدير بعد</string>
+
+    <!-- أنواع الأسعار (أساسي / عرض) -->
+    <string name="price_type_base">سعر أساسي</string>
+    <string name="price_type_offer">سعر عرض</string>
+    <string name="offer_expiry_label">ينتهي العرض في</string>
+    <string name="pick_date">اختر التاريخ</string>
+    <string name="offer_expiry_required">اختار تاريخ انتهاء العرض الأول</string>
+    <string name="offer_expiry_past">تاريخ انتهاء العرض لازم يكون النهاردة أو بعده</string>
+    <string name="offer_active_info">سعر عرض ساري حتى %1$s ▪ السعر الأساسي: %2$s</string>
+    <string name="offer_ended_info">انتهى العرض (%1$s) ▪ رجع للسعر الأساسي</string>
+    <string name="log_offer_tag">عرض حتى %1$s</string>
+
+    <!-- ملاحظات المنتج -->
+    <string name="product_notes">ملاحظات المنتج</string>
+    <string name="notes_hint">اكتب ملاحظاتك عن المنتج هنا</string>
+    <string name="notes_save">حفظ الملاحظات</string>
+    <string name="notes_delete">مسح</string>
+    <string name="notes_saved">تم حفظ الملاحظات</string>
+    <string name="notes_deleted">تم مسح الملاحظات</string>
+
+    <!-- Label قرب انتهاء الصلاحية (فوق كارت المنتج) -->
+    <string name="label_near_expiry">اقترب انتهاء الصلاحية ▪ باقي %1$d يوم</string>
+    <string name="label_expires_today">تنتهي الصلاحية النهاردة</string>
+    <string name="label_expired">منتهي الصلاحية</string>
 </resources>

@@ -138,6 +138,15 @@
 
                 </LinearLayout>
 
+                <TextView
+                    android:id="@+id/priceInfoText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="@dimen/text_secondary"
+                    android:visibility="gone" />
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -172,6 +181,41 @@
                     android:textStyle="bold" />
 
                 <!-- حقل السعر: كيبورد رقمي، وبيتملى مسبقاً بآخر سعر من الكود. -->
+                <!-- اختيار نوع السعر: سعر أساسي (يفضل لحد ما يتغير يدوياً) / سعر عرض (له تاريخ انتهاء). -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_16"
+                    android:background="@drawable/bg_segmented"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_4">
+
+                    <TextView
+                        android:id="@+id/typeBase"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_segmented_selected"
+                        android:gravity="center"
+                        android:minHeight="@dimen/touch_target"
+                        android:text="@string/price_type_base"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/typeOffer"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:minHeight="@dimen/touch_target"
+                        android:text="@string/price_type_offer"
+                        android:textColor="@color/on_surface_variant"
+                        android:textSize="15sp" />
+
+                </LinearLayout>
+
                 <EditText
                     android:id="@+id/priceEdit"
                     android:layout_width="match_parent"
@@ -185,6 +229,52 @@
                     android:padding="@dimen/space_16"
                     android:textColor="@color/on_surface"
                     android:textColorHint="@color/on_surface_variant" />
+
+                <!-- تاريخ انتهاء العرض: بيظهر بس لما نوع السعر "سعر عرض". -->
+                <LinearLayout
+                    android:id="@+id/offerExpiryRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_16"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/offer_expiry_label"
+                            android:textColor="@color/on_surface_variant"
+                            android:textSize="@dimen/text_secondary" />
+
+                        <TextView
+                            android:id="@+id/offerExpiryText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_4"
+                            android:text="@string/not_set"
+                            android:textColor="@color/on_surface"
+                            android:textSize="@dimen/text_body"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/offerExpiryButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="40dp"
+                        android:text="@string/pick_date"
+                        android:textColor="@color/primary" />
+
+                </LinearLayout>
 
                 <Button
                     android:id="@+id/recordButton"
@@ -351,6 +441,69 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Section: كارت سجل الأسعار — من الأحدث للأقدم -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/CardStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_16">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/product_notes"
+                    android:textColor="@color/on_surface"
+                    android:textSize="@dimen/text_section"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/notesEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_16"
+                    android:background="@drawable/bg_input"
+                    android:gravity="top|start"
+                    android:hint="@string/notes_hint"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="4"
+                    android:padding="@dimen/space_16"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/on_surface"
+                    android:textColorHint="@color/on_surface_variant" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_16"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/notesSaveButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:backgroundTint="@color/primary"
+                        android:text="@string/notes_save"
+                        android:textColor="@color/white" />
+
+                    <Button
+                        android:id="@+id/notesDeleteButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:text="@string/notes_delete"
+                        android:textColor="@color/error_text" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <com.google.android.material.card.MaterialCardView
             style="@style/CardStyle"
             android:layout_width="match_parent"

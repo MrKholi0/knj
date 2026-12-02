@@ -52,8 +52,8 @@ public interface PriceLogDao {
      * @param dayEnd نهاية اليوم بالميللي ثانية (بداية اليوم اللي بعده).
      * @return سطر اليوم أو null.
      */
-    @Query("SELECT * FROM price_logs WHERE branchId = :branchId AND productId = :productId AND timestamp >= :dayStart AND timestamp < :dayEnd ORDER BY timestamp DESC LIMIT 1")
-    PriceLog getForDay(long branchId, long productId, long dayStart, long dayEnd);
+    @Query("SELECT * FROM price_logs WHERE branchId = :branchId AND productId = :productId AND isOffer = :isOffer AND timestamp >= :dayStart AND timestamp < :dayEnd ORDER BY timestamp DESC LIMIT 1")
+    PriceLog getForDay(long branchId, long productId, boolean isOffer, long dayStart, long dayEnd);
 
     /**
      * يرجع أحدث تسجيل سعر في فرع معيّن (أي منتج)، أو null لو مفيش.

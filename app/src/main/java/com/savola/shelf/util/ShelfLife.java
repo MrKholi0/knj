@@ -10,6 +10,8 @@ package com.savola.shelf.util;
 
 import com.savola.shelf.data.Product;
 
+import java.util.Calendar;
+
 /**
  * أدوات مدة الصلاحية: القيم الافتراضية وحساب تاريخ الانتهاء.
  * <p>
@@ -20,33 +22,24 @@ import com.savola.shelf.data.Product;
  */
 public final class ShelfLife {
 
-    // عدد الميللي ثانية في اليوم الواحد (24 ساعة × 60 دقيقة × 60 ثانية × 1000).
     private static final long MILLIS_PER_DAY = 24L * 60L * 60L * 1000L;
 
-    // =========================================================================
-    // ✏️ جدول مدة الصلاحية الافتراضية لكل صنف (بعدد الأيام).
-    // دي القيم اللي بتتحط لأي منتج جديد، وبتستخدم كمان للمنتجات القديمة
-    // اللي ملهاش مدة مسجلة (shelfLifeDays = 0).
-    // عدّل الرقم هنا بس، وهيتطبق على كل منتجات الصنف ده.
-    // =========================================================================
-    /** مدة صلاحية الزيت: 540 يوم (18 شهر تقريباً). */
-    public static final int OIL_DAYS = 540;
-    /** مدة صلاحية السمنة: 365 يوم (سنة). */
+    /** مدة صلاحية الزيت: سنتين (24 شهر) — تقريبي بالأيام للعرض القديم فقط. */
+    public static final int OIL_DAYS = 730;
+    /** مدة صلاحية السمنة: 365 يوم (سنة) — زي ما كانت. */
     public static final int GHEE_DAYS = 365;
-    /** مدة صلاحية الزبدة: 180 يوم (6 شهور). */
-    public static final int BUTTER_DAYS = 180;
-    /** مدة صلاحية المكرونة: 730 يوم (سنتين). */
+    /** مدة صلاحية الزبدة: 8 شهور (تقريبي بالأيام). */
+    public static final int BUTTER_DAYS = 240;
+    /** مدة صلاحية المكرونة: سنتين (تقريبي بالأيام). */
     public static final int PASTA_DAYS = 730;
 
-    // كلاس أدوات بس — ممنوع حد يعمل منه نسخة (new ShelfLife()).
+    /** المنتج يعتبر "قرّب ينتهي" لما يتبقى له الأيام دي أو أقل (الـ Label داخل التطبيق). */
+    public static final int NEAR_EXPIRY_DAYS = 30;
+
     private ShelfLife() {
     }
 
-    /**
-     * يرجع مدة الصلاحية الافتراضية لصنف معين (بعدد الأيام).
-     * @param categoryId رقم الصنف: 1=زيت، 2=سمنة، 3=زبدة، 4=مكرونة.
-     * @return عدد الأيام، أو 365 (سنة) لو الصنف مش معروف.
-     */
+    /** يرجع مدة الصلاحية الافتراضية لصنف (بالأيام، تقريبي). */
     public static int defaultDaysForCategory(long categoryId) {
         if (categoryId == 1) {
             return OIL_DAYS;
@@ -57,46 +50,58 @@ public final class ShelfLife {
         } else if (categoryId == 4) {
             return PASTA_DAYS;
         }
-        // صنف جديد مش في الجدول: سنة افتراضياً.
         return 365;
     }
 
     /**
-     * يرجع مدة صلاحية منتج معين (بعدد الأيام).
-     * <p>
-     * لو المنتج ليه مدة خاصة مسجلة (shelfLifeDays أكبر من صفر) بنرجعها،
-     * وإلا بنرجع القيمة الافتراضية بتاعة الصنف بتاعه.
-     * </p>
-     * @param product المنتج.
-     * @return عدد الأيام.
+     * مدة صلاحية المنتج بالشهور (دي القيمة المعتمدة في الحساب):
+     * الزيت 24 شهر، الزبدة 8 شهور، مكرونة ايطاليانو 24 شهر،
+     * مكرونة الملكة 18 شهر (سنة ونصف)، السمنة 12 شهر.
+     * بتتحسب من الصنف والشركة وقت العرض، فبتنطبق كمان على بيانات
+     * محفوظة قبل التحديث من غير ما نغيّر قاعدة البيانات.
      */
-    public static int daysFor(Product product) {
+    public static int monthsFor(Product product) {
         if (product == null) {
-            return 365;
+            return 12;
         }
-        if (product.shelfLifeDays > 0) {
-            return product.shelfLifeDays;
+        long c = product.categoryId;
+        if (c == 1) {
+            return 24;
+        } else if (c == 3) {
+            return 8;
+        } else if (c == 4) {
+            boolean malika = (product.company != null && product.company.contains("ملكة"))
+                    || (product.name != null && product.name.startsWith("ملكة"));
+            return malika ? 18 : 24;
         }
-        return defaultDaysForCategory(product.categoryId);
+        return 12;
+    }
+
+    /** وصف المدة بالعربي للعرض في الشاشة. */
+    public static String describeMonths(int months) {
+        if (months == 12) {
+            return "سنة";
+        } else if (months == 18) {
+            return "سنة ونصف";
+        } else if (months == 24) {
+            return "سنتين";
+        } else if (months >= 3 && months <= 10) {
+            return months + " شهور";
+        }
+        return months + " شهر";
     }
 
     /**
-     * يحسب تاريخ الانتهاء من تاريخ الإنتاج ومدة الصلاحية.
-     * <p>
-     * المعادلة: تاريخ الانتهاء = تاريخ الإنتاج + (عدد الأيام × 24 ساعة).
-     * بنحسب من بداية اليوم (منتصف الليل) عشان النتيجة تبقى تاريخ نضيف
-     * من غير وقت عشوائي.
-     * </p>
-     * @param productionMillis تاريخ الإنتاج بالميللي ثانية (بداية اليوم).
-     * @param shelfLifeDays مدة الصلاحية بعدد الأيام.
-     * @return تاريخ الانتهاء بالميللي ثانية، أو 0 لو تاريخ الإنتاج غير مسجّل.
+     * تاريخ الانتهاء = تاريخ الإنتاج + مدة صلاحية المنتج بالشهور (حساب تقويمي).
+     * @return التاريخ بالميللي ثانية، أو 0 لو تاريخ الإنتاج غير مسجّل.
      */
-    public static long expiryMillis(long productionMillis, int shelfLifeDays) {
-        if (productionMillis <= 0 || shelfLifeDays <= 0) {
+    public static long expiryMillis(long productionMillis, Product product) {
+        if (productionMillis <= 0) {
             return 0;
         }
-        // بداية يوم الإنتاج + عدد الأيام.
-        long startOfProductionDay = Fmt.startOfDay(productionMillis);
-        return startOfProductionDay + shelfLifeDays * MILLIS_PER_DAY;
+        Calendar cal = Calendar.getInstance();
+        cal.setTimeInMillis(Fmt.startOfDay(productionMillis));
+        cal.add(Calendar.MONTH, monthsFor(product));
+        return cal.getTimeInMillis();
     }
 }

@@ -108,40 +108,43 @@ public class PriceLogAdapter extends RecyclerView.Adapter<PriceLogAdapter.ViewHo
         Context context = holder.itemView.getContext();
 
         // التاريخ: تسمية اليوم (النهاردة/أمس/التاريخ) + الوقت.
-        holder.logDate.setText(dayLabel(context, log.timestamp) + " " + Fmt.formatTime(log.timestamp));
+        String dateText = dayLabel(context, log.timestamp) + " " + Fmt.formatTime(log.timestamp);
+        if (log.isOffer) {
+            String tag = log.offerExpiry > 0
+                    ? context.getString(R.string.log_offer_tag, Fmt.formatDateShort(log.offerExpiry))
+                    : context.getString(R.string.price_type_offer);
+            dateText += " \u25AA " + tag;
+        }
+        holder.logDate.setText(dateText);
         holder.logPrice.setText(Fmt.formatPriceValue(log.price));
 
         // حساب الـ Badge من الفرق مع السطر الأقدم (اللي بعده في القائمة).
-        if (position == logs.size() - 1) {
-            // أقدم سطر: مفيش سطر أقدم منه، فمفيش تغيير محسوب.
+        // نقارن بأقرب سطر أقدم من نفس النوع (أساسي مع أساسي، عرض مع عرض).
+        PriceLog older = null;
+        for (int i = position + 1; i < logs.size(); i++) {
+            if (logs.get(i).isOffer == log.isOffer) {
+                older = logs.get(i);
+                break;
+            }
+        }
+        if (older == null) {
             setBadge(holder, context.getString(R.string.price_same),
                     R.drawable.bg_badge_same, R.color.price_same_text);
         } else {
-            PriceLog older = logs.get(position + 1);
             int diff = log.price - older.price;
             if (diff > 0) {
-                // السعر زاد عن المرة اللي قبله: Badge أحمر بالفرق.
                 setBadge(holder, context.getString(R.string.price_up, Fmt.formatPriceValue(diff)),
                         R.drawable.bg_badge_up, R.color.price_up_text);
             } else if (diff < 0) {
-                // السعر نزل: Badge أخضر بالفرق (بالموجب عشان النص يبقى "نزل ٥ ج.م").
                 setBadge(holder, context.getString(R.string.price_down, Fmt.formatPriceValue(-diff)),
                         R.drawable.bg_badge_down, R.color.price_down_text);
             } else {
-                // نفس السعر بالظبط: ثابت.
                 setBadge(holder, context.getString(R.string.price_same),
                         R.drawable.bg_badge_same, R.color.price_same_text);
             }
         }
     }
 
-    /**
-     * يظبط نص وألوان الـ Badge بتاع سطر سجل (الخلفية مستديرة 12dp).
-     * @param holder الـ ViewHolder بتاع الصف.
-     * @param text نص الـ Badge.
-     * @param bgDrawableRes خلفية الـ Badge المستديرة (من res/drawable).
-     * @param textColorRes لون نص الـ Badge (من colors.xml).
-     */
     private void setBadge(ViewHolder holder, String text, int bgDrawableRes, int textColorRes) {
         Context context = holder.itemView.getContext();
         holder.changeBadge.setText(text);

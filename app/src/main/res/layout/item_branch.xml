@@ -81,11 +81,10 @@
              وملفات اللوجو نفسها في res/drawable/chain_*.xml -->
         <ImageView
             android:id="@+id/chainLogo"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="@dimen/space_8"
-            android:background="@color/photo_box"
             android:contentDescription="@string/branch_chain_label"
             android:padding="@dimen/space_8"
             android:scaleType="centerInside"
@@ -94,6 +93,7 @@
         <!-- السهم الصغير (chevron) — في آخر الكارت (يسار في RTL)،
              بيوضّح إن الكارت قابل للضغط. جوه حدود الكارت، مش برّه. -->
         <ImageView
+            android:id="@+id/chevron"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="center_vertical"

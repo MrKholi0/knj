@@ -1,8 +1,6 @@
 // ProductStateDao.java
 // الملف ده بيعمل إيه: كل الاستعلامات على جدول حالات المنتجات في الفروع (product_states).
 // بيتكلم مع مين: مع AppDatabase، ومع شاشة التفاصيل (قراءة وتحديث السعر والتواريخ)،
-// ومع ExpiryWorker (البحث عن المنتجات اللي قربت تنتهي).
-// أهم حاجة ممكن تتعدل فيه: مدة تنبيه الصلاحية مش هنا — دي في ExpiryWorker.EXPIRY_WARNING_DAYS.
 
 package com.savola.shelf.data;
 
@@ -43,19 +41,6 @@ public interface ProductStateDao {
     List<ProductState> getForBranch(long branchId);
 
     /**
-     * يرجع الحالات اللي تاريخ انتهائها واقع في الفترة المطلوبة.
-     * ده استعلام إشعار الصلاحية: الـ Worker بيناديه بالفترة
-     * من النهاردة لحد النهاردة + 7 أيام.
-     * ملحوظة: الحالات اللي expiryDate بتاعها 0 (غير مسجّل) مش هتطلع،
-     * لأن 0 أصغر من from، ودي مقصودة.
-     * @param from بداية الفترة بالميللي ثانية (عادةً دلوقتي).
-     * @param to نهاية الفترة بالميللي ثانية (عادةً دلوقتي + 7 أيام).
-     * @return الحالات اللي هتنتهي في الفترة دي.
-     */
-    @Query("SELECT * FROM product_states WHERE expiryDate >= :from AND expiryDate <= :to")
-    List<ProductState> getExpiring(long from, long to);
-
-    /**
      * يضيف حالة جديدة، ولو الحالة موجودة أصلاً (نفس الفرع + نفس المنتج)
      * بيستبدلها بالجديدة (REPLACE) بدل ما يعمل خطأ تكرار.
      * @param state الحالة.
@@ -77,4 +62,20 @@ public interface ProductStateDao {
      */
     @Query("DELETE FROM product_states WHERE branchId = :branchId")
     void deleteForBranch(long branchId);
+
+    /** يحدّث السعر الأساسي بس (من غير ما يلمس العرض ولا الملاحظات ولا التواريخ). */
+    @Query("UPDATE product_states SET currentPrice = :price WHERE branchId = :branchId AND productId = :productId")
+    void updateBasePrice(long branchId, long productId, int price);
+
+    /** يحدّث العرض بس: سعره وآخر يوم صلاحية له. */
+    @Query("UPDATE product_states SET offerPrice = :price, offerExpiry = :expiry WHERE branchId = :branchId AND productId = :productId")
+    void updateOffer(long branchId, long productId, int price, long expiry);
+
+    /** يحدّث تاريخ الإنتاج والانتهاء بس. */
+    @Query("UPDATE product_states SET productionDate = :production, expiryDate = :expiry WHERE branchId = :branchId AND productId = :productId")
+    void updateDates(long branchId, long productId, long production, long expiry);
+
+    /** يحفظ ملاحظات المنتج في الفرع ده (null = مسح الملاحظات). */
+    @Query("UPDATE product_states SET notes = :notes WHERE branchId = :branchId AND productId = :productId")
+    void updateNotes(long branchId, long productId, String notes);
 }

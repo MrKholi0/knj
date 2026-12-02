@@ -33,6 +33,8 @@ import com.savola.shelf.data.Product;
 import com.savola.shelf.data.ProductState;
 import com.savola.shelf.data.ProductType;
 import com.savola.shelf.util.Fmt;
+import com.savola.shelf.util.Pricing;
+import com.savola.shelf.util.ShelfLife;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -63,6 +65,12 @@ public class ProductGridActivity extends BaseActivity {
     private List<Product> allProducts = new ArrayList<>();
     /** خريطة السعر الحالي: رقم المنتج ← سعره في الفرع الحالي. */
     private Map<Long, Integer> prices = new HashMap<>();
+
+    /** الأيام المتبقية للصلاحية لكل منتج له تاريخ إنتاج مسجّل (للـ Label فوق الكارت). */
+    private Map<Long, Integer> expiryDays = new HashMap<>();
+
+    /** اليوم اللي اتحسبت عليه الأسعار/الصلاحية — لو اتغير نعيد التحميل. */
+    private long loadedDay = 0;
     /** أنواع الزيت (لاسم النوع في الـ breadcrumb) — فاضية لو الصنف مش الزيت. */
     private List<ProductType> oilTypes = new ArrayList<>();
 
@@ -152,7 +160,11 @@ public class ProductGridActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (Prefs.isPricesChanged(this)) {
+        // نعيد التحميل لو سعر اتغير، أو لو اليوم اتغير (عرض خلص / صلاحية قربت)
+        // — الحساب بتاريخ الموبايل وقت العرض، من غير Timer.
+        boolean dayChanged = loadedDay != 0
+                && loadedDay != Fmt.startOfDay(System.currentTimeMillis());
+        if (Prefs.isPricesChanged(this) || dayChanged) {
             Prefs.setPricesChanged(this, false);
             loadProducts();
         }
@@ -213,16 +225,33 @@ public class ProductGridActivity extends BaseActivity {
             }
             // خريطة الأسعار الحالية في الفرع: بنبنيها من حالات المنتجات.
             Map<Long, Integer> priceMap = new HashMap<>();
+            Map<Long, Integer> expiryMap = new HashMap<>();
+            Map<Long, Product> byId = new HashMap<>();
+            for (Product product : loaded) {
+                byId.put(product.id, product);
+            }
             List<ProductState> states = db().productStateDao().getForBranch(branchId);
             for (ProductState state : states) {
-                priceMap.put(state.productId, state.currentPrice);
+                Product product = byId.get(state.productId);
+                // السعر الفعّال: عرض ساري أو الأساسي (بتاريخ الموبايل دلوقتي).
+                priceMap.put(state.productId, Pricing.effectivePrice(state,
+                        product != null ? product.defaultPrice : state.currentPrice));
+                if (product != null && state.productionDate > 0) {
+                    long expiry = ShelfLife.expiryMillis(state.productionDate, product);
+                    if (expiry > 0) {
+                        expiryMap.put(state.productId, Fmt.daysUntil(expiry));
+                    }
+                }
             }
+            final long day = Fmt.startOfDay(System.currentTimeMillis());
             // أحدث تسجيل سعر في الفرع (لسطر "آخر تحديث" — ممكن يبقى null).
             PriceLog latestLog = db().priceLogDao().getLatestForBranch(branchId);
             final long latestTimestamp = latestLog != null ? latestLog.timestamp : 0;
             runOnUiThread(() -> {
                 allProducts = loaded;
                 prices = priceMap;
+                expiryDays = expiryMap;
+                loadedDay = day;
                 latestLogTimestamp = latestTimestamp;
                 applyFilter();
             });
@@ -265,7 +294,7 @@ public class ProductGridActivity extends BaseActivity {
                 filtered.add(product);
             }
         }
-        adapter.setProducts(filtered, prices);
+        adapter.setProducts(filtered, prices, expiryDays);
         // لو الفلتر الحالي مفيهوش منتجات نعرض نص الحالة الفارغة.
         showEmpty(findViewById(R.id.emptyText), productsRecycler, filtered.isEmpty());
         styleToggleOption(companyToggle, showCompany);

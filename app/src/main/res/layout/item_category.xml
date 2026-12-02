@@ -12,9 +12,14 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:minHeight="88dp"
         android:orientation="horizontal"
-        android:padding="@dimen/space_16">
+        android:paddingStart="@dimen/space_24"
+        android:paddingEnd="@dimen/space_24"
+        android:paddingTop="@dimen/space_16"
+        android:paddingBottom="@dimen/space_16">
 
         <!-- الاسم + التلميح (الجانب الأيمن في RTL) -->
         <LinearLayout
@@ -30,7 +35,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/on_surface"
-                android:textSize="18sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <!-- تلميح صغير (مثال: "3 أنواع" للزيت) — الكود بيملاه. -->
@@ -46,8 +51,8 @@
 
         <!-- السهم الصغير (chevron) — في آخر الكارت (يسار في RTL)، جوه حدود الكارت. -->
         <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:layout_gravity="center_vertical"
             android:contentDescription="@string/categories"
             android:src="@drawable/ic_chevron" />

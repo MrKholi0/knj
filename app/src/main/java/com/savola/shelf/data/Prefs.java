@@ -1,7 +1,7 @@
 // Prefs.java
 // الملف ده بيعمل إيه: إعدادات صغيرة بتتخزن في SharedPreferences (مش في قاعدة البيانات):
 // الفرع الحالي المختار، وهل عملنا Seed ولا لأ، وهل الإشعارات مفعّلة ولا لأ.
-// بيتكلم مع مين: مع App.java (علامة الـ Seed)، ومع الشاشات (الفرع الحالي)، ومع ExpiryWorker.
+// بيتكلم مع مين: مع App.java (علامة الـ Seed)، ومع الشاشات (الفرع الحالي).
 // أهم حاجة ممكن تتعدل فيه: لو حبيت تضيف إعداد جديد، ضيف ثابت KEY_... ودالتين get/set زيه.
 
 package com.savola.shelf.data;
@@ -25,8 +25,6 @@ public final class Prefs {
     // مفاتيح القيم (ثوابت عشان مفيش غلطة إملائية في مكان ومكان لأ).
     private static final String KEY_CURRENT_BRANCH_ID = "current_branch_id";
     private static final String KEY_SEEDED = "seeded";
-    private static final String KEY_NOTIFICATIONS_ENABLED = "notifications_enabled";
-    private static final String KEY_LAST_BACKUP_TIME = "last_backup_time";
     // إصدار كتالوج المنتجات المتخزن (بيتقارن بـ PresetData.CATALOG_VERSION):
     // 0 = قبل نظام إصدارات الكتالوج (يعني الكتالوج الوهمي الأول).
     private static final String KEY_CATALOG_VERSION = "catalog_version";
@@ -83,42 +81,6 @@ public final class Prefs {
      */
     public static void setSeeded(Context context, boolean seeded) {
         prefs(context).edit().putBoolean(KEY_SEEDED, seeded).apply();
-    }
-
-    /**
-     * هل إشعارات الصلاحية مفعّلة ولا لأ؟
-     * @param context أي Context.
-     * @return true افتراضياً (الإشعارات شغالة من أول يوم).
-     */
-    public static boolean notificationsEnabled(Context context) {
-        return prefs(context).getBoolean(KEY_NOTIFICATIONS_ENABLED, true);
-    }
-
-    /**
-     * يفعّل أو يلغي إشعارات الصلاحية.
-     * @param context أي Context.
-     * @param enabled true للتفعيل، false للإلغاء.
-     */
-    public static void setNotificationsEnabled(Context context, boolean enabled) {
-        prefs(context).edit().putBoolean(KEY_NOTIFICATIONS_ENABLED, enabled).apply();
-    }
-
-    /**
-     * يرجع وقت آخر نسخة احتياطية ناجحة (بالميللي ثانية)، أو 0 لو مفيش.
-     * @param context أي Context.
-     * @return وقت آخر تصدير ناجح، أو 0.
-     */
-    public static long getLastBackupTime(Context context) {
-        return prefs(context).getLong(KEY_LAST_BACKUP_TIME, 0);
-    }
-
-    /**
-     * يحفظ وقت آخر نسخة احتياطية ناجحة.
-     * @param context أي Context.
-     * @param timeMillis وقت التصدير بالميللي ثانية.
-     */
-    public static void setLastBackupTime(Context context, long timeMillis) {
-        prefs(context).edit().putLong(KEY_LAST_BACKUP_TIME, timeMillis).apply();
     }
 
     /**

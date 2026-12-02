@@ -5,13 +5,17 @@
  * الإشعار الآن"، تصدير نسخة احتياطية من قاعدة البيانات، و"عن التطبيق"
  * (الكريديتس + رقم النسخة).
  * بيتكلم مع مين: مع BranchDao و ProductStateDao و PriceLogDao و Prefs،
- * ومع ExpiryWorker (الإشعار التجريبي)، ومع BuildConfig (رقم النسخة).
+ * ومع BuildConfig (رقم النسخة).
  * أهم حاجة ممكن تتعدل فيه: اسم ملف النسخة الاحتياطية واسم قاعدة البيانات.
  */
 package com.savola.shelf.ui;
 
 import android.Manifest;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Outline;
@@ -36,13 +40,7 @@ import com.savola.shelf.R;
 import com.savola.shelf.data.Branch;
 import com.savola.shelf.data.CreditsData;
 import com.savola.shelf.data.Prefs;
-import com.savola.shelf.util.Fmt;
-import com.savola.shelf.work.ExpiryWorker;
-import com.google.android.material.switchmaterial.SwitchMaterial;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,7 +50,9 @@ import java.util.List;
 public class SettingsActivity extends BaseActivity {
 
     /** رقم طلب إذن الإشعارات (عشان نعرفه في onRequestPermissionsResult). */
-    private static final int REQUEST_NOTIFICATION_PERMISSION = 1001;
+    private static final int REQUEST_GREETING_PERMISSION = 1001;
+    private static final String GREETING_CHANNEL_ID = "greeting_channel";
+    private static final int GREETING_NOTIFICATION_ID = 2001;
 
     /** قائمة الفروع المعروضة حالياً. */
     private final List<Branch> branches = new ArrayList<>();
@@ -60,14 +60,8 @@ public class SettingsActivity extends BaseActivity {
     /** Adapter قائمة الفروع (مع زراري تعديل/حذف). */
     private BranchAdapter adapter;
 
-    /** سويتش تفعيل الإشعارات. */
-    private SwitchMaterial notificationSwitch;
-
-    /**
-     * علامة مؤقتة: لما نغيّر السويتش برمجياً (مثلاً بعد رفض الإذن)
-     * مش عايزين الـ Listener بتاعه يشتغل ويعمل Toast زيادة.
-     */
-    private boolean suppressSwitchCallback = false;
+    /** بعد طلب إذن الإشعارات من الضغطة المطوّلة على الصورة: نعرض الإشعار لو اتوافق. */
+    private boolean pendingGreeting = false;
 
     /**
      * بتتنده أول ما الشاشة تتفتح: بنركّب إدارة الفروع وسويتش الإشعارات
@@ -108,55 +102,12 @@ public class SettingsActivity extends BaseActivity {
                 showBranchDialog(null, (name, chain) -> saveNewBranch(name, chain, this::loadBranches)));
 
         // سويتش الإشعارات: حالته من Prefs، والـ Listener بيتعامل مع الإذن.
-        notificationSwitch = findViewById(R.id.notificationSwitch);
-        notificationSwitch.setChecked(Prefs.notificationsEnabled(this));
-        notificationSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (suppressSwitchCallback) {
-                // تغيير برمجي (مش من المستخدم): نتجاهله.
-                return;
-            }
-            if (isChecked) {
-                // التفعيل على Android 13+ محتاج إذن POST_NOTIFICATIONS الأول.
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                        && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
-                    // نطلب الإذن، والتفعيل الحقيقي بيحصل في
-                    // onRequestPermissionsResult لو المستخدم وافق.
-                    ActivityCompat.requestPermissions(this,
-                            new String[]{Manifest.permission.POST_NOTIFICATIONS},
-                            REQUEST_NOTIFICATION_PERMISSION);
-                } else {
-                    // الإذن موجود أصلاً (أو أندرويد أقدم من 13): نفعّل على طول.
-                    Prefs.setNotificationsEnabled(this, true);
-                    showToast(R.string.notification_on);
-                }
-            } else {
-                // الإيقاف: نطفي التفضيل على طول.
-                Prefs.setNotificationsEnabled(this, false);
-                showToast(R.string.notification_off);
-            }
-        });
-
-        // زرار تجربة الإشعار: بيبعت إشعار تجريبي فوراً عشان نتأكد إنه شغال.
-        Button testNotificationButton = findViewById(R.id.testNotificationButton);
-        testNotificationButton.setOnClickListener(v -> {
-            ExpiryWorker.sendTestNotification(this);
-            showToast(R.string.notification_test_sent);
-        });
-
-        // عن التطبيق: رقم النسخة من BuildConfig، والكريديتس من strings.xml.
         TextView versionText = findViewById(R.id.versionText);
         versionText.setText(getString(R.string.app_version, BuildConfig.VERSION_NAME));
         TextView aboutText = findViewById(R.id.aboutText);
         aboutText.setText(R.string.credits);
 
         // زرار تصدير نسخة احتياطية من قاعدة البيانات.
-        Button exportButton = findViewById(R.id.exportButton);
-        exportButton.setOnClickListener(v -> exportDatabase());
-        // سطر آخر نسخة احتياطية (أو "لم يتم التصدير بعد").
-        updateLastBackupText();
-
-        // الـ Bottom Navigation (Pill العائم): التاب الحالي هو "الإعدادات".
         ViewGroup bottomNav = findViewById(R.id.bottomNav);
         setupBottomNav(bottomNav, R.id.nav_settings);
 
@@ -184,6 +135,10 @@ public class SettingsActivity extends BaseActivity {
         // الصورة الأصلية مستطيلة، فمن غير القص ده زواياها كانت هتطلع
         // برّه الحلقة وتبان مش متناسقة. (من v7.8 — الصورة نفسها
         // اتقصت من الأشرطة السوداء اللي كانت في الملف الأصلي.)
+        creditsPhoto.setOnLongClickListener(v -> {
+            onPhotoLongPress();
+            return true;
+        });
         creditsPhoto.setClipToOutline(true);
         creditsPhoto.setOutlineProvider(new ViewOutlineProvider() {
             @Override
@@ -264,27 +219,47 @@ public class SettingsActivity extends BaseActivity {
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
                                            @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode != REQUEST_NOTIFICATION_PERMISSION) {
-            return;
-        }
-        boolean granted = grantResults.length > 0
-                && grantResults[0] == PackageManager.PERMISSION_GRANTED;
-        if (granted) {
-            Prefs.setNotificationsEnabled(this, true);
-            showToast(R.string.notification_on);
-        } else {
-            // الإذن اترفض: نرجّع السويتش للإيقاف (من غير ما الـ Listener يشتغل).
-            suppressSwitchCallback = true;
-            notificationSwitch.setChecked(false);
-            suppressSwitchCallback = false;
-            Prefs.setNotificationsEnabled(this, false);
-            showToast(R.string.notification_permission_needed);
+        if (requestCode == REQUEST_GREETING_PERMISSION && pendingGreeting) {
+            pendingGreeting = false;
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                showGreeting();
+            }
         }
     }
 
-    /**
-     * يحمّل الفروع من قاعدة البيانات ويحدّث القائمة.
-     */
+    /** ضغطة مطوّلة على صورة صاحب التطبيق: إشعار محلي صغير "أهلاً 👋" (مفاجأة مخفية). */
+    private void onPhotoLongPress() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            pendingGreeting = true;
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                    REQUEST_GREETING_PERMISSION);
+            return;
+        }
+        showGreeting();
+    }
+
+    private void showGreeting() {
+        NotificationManager manager =
+                (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            manager.createNotificationChannel(new NotificationChannel(
+                    GREETING_CHANNEL_ID, "Hello", NotificationManager.IMPORTANCE_DEFAULT));
+        }
+        Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Notification.Builder(this, GREETING_CHANNEL_ID)
+                : new Notification.Builder(this);
+        builder.setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("\u0623\u0647\u0644\u0627\u064b \uD83D\uDC4B")
+                .setAutoCancel(true);
+        manager.notify(GREETING_NOTIFICATION_ID, builder.build());
+    }
+
     private void loadBranches() {
         runBg(() -> {
             List<Branch> loaded = db().branchDao().getAll();
@@ -300,59 +275,4 @@ public class SettingsActivity extends BaseActivity {
      * يحدّث سطر "آخر نسخة احتياطية" تحت زرار التصدير: تاريخ آخر تصدير ناجح،
      * أو "لم يتم التصدير بعد" لو مفيش تصدير ناجح قبل كده.
      */
-    private void updateLastBackupText() {
-        TextView lastBackupText = findViewById(R.id.lastBackupText);
-        long lastBackup = Prefs.getLastBackupTime(this);
-        if (lastBackup <= 0) {
-            lastBackupText.setText(R.string.no_backup_yet);
-        } else {
-            lastBackupText.setText(getString(R.string.last_backup, Fmt.formatDate(lastBackup)));
-        }
-    }
-
-    /**
-     * ينسخ ملف قاعدة البيانات كنسخة احتياطية لمجلد ملفات التطبيق الخارجي.
-     * <p>
-     * النسخة بتتسمى price-tracker-backup.db، والمستخدم يقدر يوصلها
-     * من مدير الملفات أو ينقلها لجهاز تاني. العملية على Background Thread
-     * عشان نسخ الملف ممكن ياخد وقت.
-     * </p>
-     */
-    private void exportDatabase() {
-        runBg(() -> {
-            boolean ok = false;
-            try {
-                // ✏️ هنا تغيّر اسم قاعدة البيانات لو اتغير في AppDatabase.
-                // ⚠️ اسم ملف قاعدة البيانات لازم يطابق DATABASE_NAME في AppDatabase.
-                File dbFile = getDatabasePath("price_tracker.db");
-                File outDir = getExternalFilesDir(null);
-                if (dbFile.exists() && outDir != null) {
-                    // ✏️ هنا تغيّر اسم ملف النسخة الاحتياطية.
-                    File outFile = new File(outDir, "price-tracker-backup.db");
-                    // نسخ بايت بايت (buffer 8KB) لحد ما الملف يخلص.
-                    try (FileInputStream in = new FileInputStream(dbFile);
-                         FileOutputStream out = new FileOutputStream(outFile)) {
-                        byte[] buffer = new byte[8192];
-                        int read;
-                        while ((read = in.read(buffer)) != -1) {
-                            out.write(buffer, 0, read);
-                        }
-                    }
-                    ok = true;
-                }
-            } catch (Exception e) {
-                // أي مشكلة في النسخ (ملف مش موجود، مساحة، صلاحيات) → فشل.
-                ok = false;
-            }
-            final boolean done = ok;
-            runOnUiThread(() -> {
-                if (done) {
-                    // تصدير ناجح: نسجّل وقته عشان سطر "آخر نسخة احتياطية" يتحدّث.
-                    Prefs.setLastBackupTime(SettingsActivity.this, System.currentTimeMillis());
-                    updateLastBackupText();
-                }
-                showToast(done ? R.string.export_done : R.string.export_failed);
-            });
-        });
-    }
 }
