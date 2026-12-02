@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_nav_pill.xml
+     الملف ده بيعمل إيه: خلفية شريط التنقل العائم (Pill) — أبيض باستدارة كاملة.
+     بيتكلم مع مين: مع include_bottom_nav.xml.
+     ✏️ عدّل هنا لتغيير لون الشريط أو استدارته. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/nav_bar_bg" />
+    <corners android:radius="@dimen/nav_corner" />
+</shape>

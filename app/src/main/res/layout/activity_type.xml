@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- activity_type.xml
+     الملف ده بيعمل إيه: شاشة أنواع الزيت (ذرة / عباد / خليط) — زي شاشة الأصناف بالظبط لكن للأنواع.
+     بيتكلم مع مين: مع TypeActivity.
+     أهم حاجة ممكن تتعدل فيه: الأنواع نفسها بتتعدل من PresetData.java، مش من هنا.
+     ⚠️ الأنواع للزيت فقط — لو حبيت تضيف أنواع لصنف تاني، عدّل hasTypes في PresetData وجدول product_types. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layoutDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    android:padding="@dimen/space_16">
+
+    <!-- Section: التسمية الصغيرة فوق العنوان (اسم التطبيق) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textColor="@color/primary"
+        android:textSize="@dimen/text_secondary" />
+
+    <!-- Section: الشريط العلوي — العنوان في النص + زرار الرجوع.
+         نفس الشريط في كل شاشات التنقل (التفاصيل / الشبكة / الأصناف):
+         سهم الرجوع بيشاور يمين في العربي (ic_arrow_back فيه autoMirrored)،
+         والضغطة بتقفل الشاشة وترجع للشاشة اللي قبلها (شوف BaseActivity.setupBackButton). -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/types"
+            android:textColor="@color/on_surface"
+            android:textSize="@dimen/text_title_large"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:layout_gravity="center_vertical"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_arrow_back" />
+
+    </LinearLayout>
+
+    <!-- Section: الـ breadcrumb — المسار الحالي (مثال: زيت > فرع المعادي). -->
+    <TextView
+        android:id="@+id/breadcrumbText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:textColor="@color/on_surface_variant"
+        android:textSize="@dimen/text_small" />
+
+    <!-- Section: البحث العام -->
+    <EditText
+        android:id="@+id/searchEdit"
+        android:textAlignment="viewStart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:background="@drawable/bg_search_field"
+        android:drawableStart="@drawable/ic_search"
+        android:drawablePadding="@dimen/space_8"
+        android:hint="@string/search_hint"
+        android:inputType="text"
+        android:minHeight="@dimen/button_height"
+        android:padding="@dimen/space_16"
+        android:textColor="@color/on_surface"
+        android:textColorHint="@color/on_surface_variant" />
+
+    <!-- Section: نتائج البحث (مخفية لحد ما المستخدم يكتب) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/resultsRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone" />
+
+    <!-- Section: قائمة الأنواع -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/typesRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

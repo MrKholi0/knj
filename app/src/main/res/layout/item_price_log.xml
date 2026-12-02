@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- item_price_log.xml
+     الملف ده بيعمل إيه: صف واحد في سجل الأسعار — التاريخ + السعر + Badge التغيير (زاد / نزل / ثابت).
+     بيتكلم مع مين: مع PriceLogAdapter.
+     أهم حاجة ممكن تتعدل فيه: ألوان الـ Badge من colors.xml (price_up_bg / price_down_bg / price_same_bg) — الكود بيبدّل الخلفية حسب التغيير. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:padding="@dimen/space_12">
+
+    <!-- التاريخ (مثال: النهاردة، أمس، ٢٥ نوفمبر) — بياخد باقي العرض. -->
+    <TextView
+        android:id="@+id/logDate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_weight="1"
+        android:textColor="@color/on_surface"
+        android:textSize="14sp" />
+
+    <!-- السعر -->
+    <TextView
+        android:id="@+id/logPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:textColor="@color/on_surface"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- Badge التغيير: ▲ أحمر لو زاد، ▼ أخضر لو نزل، "ثابت" رمادي — الخلفية مستديرة 12dp والكود بيغيّرها حسب التغيير. -->
+    <TextView
+        android:id="@+id/changeBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="@dimen/space_8"
+        android:background="@drawable/bg_badge_same"
+        android:padding="@dimen/space_8"
+        android:textColor="@color/price_same_text"
+        android:textSize="12sp" />
+
+</LinearLayout>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- item_search_result.xml
+     الملف ده بيعمل إيه: صف نتيجة واحدة في البحث العام — نوع النتيجة + العنوان + المسار.
+     بيتكلم مع مين: مع SearchAdapter.
+     أهم حاجة ممكن تتعدل فيه: نص نوع النتيجة بييجي من الكود (صنف / نوع / منتج). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/space_12">
+
+    <!-- نوع النتيجة (صنف / نوع / منتج) — Label صغير بلون primary -->
+    <TextView
+        android:id="@+id/resultType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/primary"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- عنوان النتيجة -->
+    <TextView
+        android:id="@+id/resultTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:textColor="@color/on_surface"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <!-- المسار (مثال: زيت ذرة > زيت > فرع المعادي) — رمادي صغير -->
+    <TextView
+        android:id="@+id/resultPath"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:textColor="@color/on_surface_variant"
+        android:textSize="13sp" />
+
+</LinearLayout>

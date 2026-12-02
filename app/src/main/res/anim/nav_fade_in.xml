@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- nav_fade_in.xml
+     الملف ده بيعمل إيه: أنيميشن دخول الشاشة الجديدة في التنقل بين التابات —
+     الشاشة بتظهر بتدرّج سريع (من شفاف لمعتم) في 150 مللي ثانية.
+     بيتكلم مع مين: مع BaseActivity.setupNavItem (overridePendingTransition
+     بعد startActivity)، ومع nav_fade_out.xml (خروج الشاشة القديمة).
+     ✏️ عدّل هنا لتغيير سرعة الأنيميشن: غيّر android:duration
+     (150 = سريع وسلس، 300 = أبطأ وأوضح). -->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="150"
+    android:fromAlpha="0.0"
+    android:toAlpha="1.0" />

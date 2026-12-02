@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- nav_item_bg.xml
+     الملف ده بيعمل إيه: خلفية تاب في شريط التنقل حسب حالته —
+     التاب النشط (selected) بياخد الـ Pill الأخضر مزرق، والتاب العادي شفاف.
+     بيتكلم مع مين: مع include_bottom_nav.xml (كل تاب)، ومع BaseActivity.setupBottomNav
+     (الكود بيظبط setSelected على التاب الحالي).
+     ✏️ عدّل هنا لتغيير شكل التاب النشط. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:state_selected="true"
+        android:drawable="@drawable/bg_nav_item_active" />
+    <item android:drawable="@android:color/transparent" />
+</selector>

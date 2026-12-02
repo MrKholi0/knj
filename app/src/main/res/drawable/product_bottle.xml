@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- product_bottle.xml
+     الملف ده بيعمل إيه: صورة Placeholder لزجاجة الزيت — بتظهر مكان صورة المنتج لحد ما تتحط الصورة الحقيقية.
+     بيتكلم مع مين: مع ProductPhotos.java ومع item_product.xml و activity_product_detail.xml.
+     أهم حاجة ممكن تتعدل فيه: الصورة نفسها.
+     ✏️ هنا تغيّر الصورة: استبدل الملف ده بصورة المنتج الحقيقية بنفس الاسم (product_bottle.png في نفس المجلد، أو بدّل الـ vector ده). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- غطاء الزجاجة -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M52,12h16v14H52z" />
+    <!-- عنق الزجاجة -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M54,26h12v12H54z" />
+    <!-- جسم الزجاجة -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M40,38h40l6,18v44c0,4 -3,8 -8,8H42c-4,0 -8,-4 -8,-8V56z" />
+    <!-- ملصق الزجاجة (أبيض عشان يبان فوق الجسم) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,62h40v24H40z" />
+</vector>

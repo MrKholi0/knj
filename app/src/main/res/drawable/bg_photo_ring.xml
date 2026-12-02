@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_photo_ring.xml
+     الملف ده بيعمل إيه: حلقة بيضاء رفيعة حوالين صورة الـ Credits (دايرة).
+     بيتكلم مع مين: مع activity_settings.xml (صورة creditsPhoto).
+     ✏️ عدّل هنا لتغيير سماكة الحلقة أو لونها. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@android:color/transparent" />
+    <stroke
+        android:width="3dp"
+        android:color="@color/white" />
+</shape>

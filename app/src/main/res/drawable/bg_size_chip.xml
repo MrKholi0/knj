@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_size_chip.xml
+     الملف ده بيعمل إيه: خلفية Chip الحجم في كارت المنتج — رمادي فاتح جداً.
+     بيتكلم مع مين: مع item_product.xml (الحجم: 1 لتر / 700 مل ...).
+     ✏️ عدّل هنا لتغيير لون Chip الحجم. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/size_chip_bg" />
+    <corners android:radius="16dp" />
+</shape>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_price_pill_solid.xml
+     الملف ده بيعمل إيه: خلفية Pill السعر الغامق — أخضر مزرق أساسي (النص الأبيض فوقه).
+     بيتكلم مع مين: مع activity_product_detail.xml (السعر الحالي الكبير في كارت الرأس).
+     ✏️ عدّل هنا لتغيير لون Pill السعر في التفاصيل. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/primary" />
+    <corners android:radius="16dp" />
+</shape>

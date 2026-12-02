@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- include_bottom_nav.xml
+     الملف ده بيعمل إيه: شريط التنقل السفلي الموحّد — Pill عائم (أبيض) مفصول عن
+     حواف الشاشة، فيه 3 تابات: الفروع / الحاسبة / الإعدادات. التاب النشط
+     بياخد Pill أخضر مزرق جواه (أيقونة + نص بالأبيض)، والتابات العادية أيقونتها
+     ونصها رمادي على الشريط الأبيض.
+     بيتكلم مع مين: مع activity_main و activity_calculator و activity_settings
+     (عن طريق <include>)، ومع BaseActivity.setupBottomNav (التنقّل بين التابات
+     وتظبيط التاب النشط)، ومع menu/bottom_nav_menu.xml (أرقام التابات بس
+     — R.id.nav_branches / nav_calculator / nav_settings — بتتستخدم كثوابت
+     في الكود لتحديد التاب الحالي).
+     أهم حاجة ممكن تتعدل فيه: ترتيب التابات وأيقوناتها من هنا مباشرة،
+     ولون الشريط من colors.xml (nav_bar_bg)، ولون الـ Pill النشط (nav_active_pill).
+     ⚠️ الـ id هنا (bottomNav) هو اللي الكود بيدوّر عليه في كل شاشة — متغيّروش.
+     ملحوظة RTL: التابات بتترتب من اليمين لليسار تلقائياً حسب اتجاه الواجهة:
+     الفروع (يمين) / الحاسبة (نص) / الإعدادات (يسار). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bottomNav"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/nav_height"
+    android:layout_marginStart="@dimen/space_16"
+    android:layout_marginEnd="@dimen/space_16"
+    android:layout_marginBottom="@dimen/space_16"
+    android:background="@drawable/bg_nav_pill"
+    android:elevation="8dp"
+    android:orientation="horizontal"
+    android:padding="@dimen/space_8">
+
+    <!-- تاب الفروع (يمين في RTL) -->
+    <LinearLayout
+        android:id="@+id/navBranches"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/nav_item_bg"
+        android:clickable="true"
+        android:contentDescription="@string/branches"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/navBranchesIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@string/branches"
+            android:src="@drawable/ic_store" />
+
+        <TextView
+            android:id="@+id/navBranchesLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/branches"
+            android:textColor="@color/nav_inactive_text"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+    <!-- تاب الحاسبة (نص) -->
+    <LinearLayout
+        android:id="@+id/navCalculator"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/nav_item_bg"
+        android:clickable="true"
+        android:contentDescription="@string/calculator"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/navCalculatorIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@string/calculator"
+            android:src="@drawable/ic_calculator" />
+
+        <TextView
+            android:id="@+id/navCalculatorLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/calculator"
+            android:textColor="@color/nav_inactive_text"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+    <!-- تاب الإعدادات (يسار في RTL) -->
+    <LinearLayout
+        android:id="@+id/navSettings"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/nav_item_bg"
+        android:clickable="true"
+        android:contentDescription="@string/settings"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/navSettingsIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@string/settings"
+            android:src="@drawable/ic_settings" />
+
+        <TextView
+            android:id="@+id/navSettingsLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/settings"
+            android:textColor="@color/nav_inactive_text"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

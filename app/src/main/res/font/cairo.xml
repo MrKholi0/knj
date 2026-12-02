@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- cairo.xml
+     الملف ده بيعمل إيه: بيعرّف عائلة خط Cairo بأوزانها التلاتة (عادي / متوسط / عريض).
+     بيتكلم مع مين: مع themes.xml ومع أي TextView بيستخدم fontFamily="@font/cairo".
+     أهم حاجة ممكن تتعدل فيه: أسماء ملفات الخط لو غيّرتها.
+     ملفات الخط التلاتة موجودة فعلاً في نفس المجلد res/font/:
+     cairo_regular.ttf و cairo_medium.ttf و cairo_bold.ttf،
+     والثيم في themes.xml بيشاور على عائلة الخط دي أصلاً (@font/cairo). -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Regular: الوزن العادي، للنصوص العادية. -->
+    <font
+        android:font="@font/cairo_regular"
+        android:fontStyle="normal"
+        android:fontWeight="400" />
+    <!-- Medium: وزن متوسط، للعناوين الفرعية والأزرار. -->
+    <font
+        android:font="@font/cairo_medium"
+        android:fontStyle="normal"
+        android:fontWeight="500" />
+    <!-- Bold: وزن عريض، للعناوين والأسعار. -->
+    <font
+        android:font="@font/cairo_bold"
+        android:fontStyle="normal"
+        android:fontWeight="700" />
+</font-family>

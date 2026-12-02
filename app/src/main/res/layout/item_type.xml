@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- item_type.xml
+     الملف ده بيعمل إيه: كارت نوع زيت واحد (ذرة / عباد / خليط) في قائمة الأنواع —
+     الاسم يمين، وسهم صغير (chevron) يسار بيوضّح إن الكارت قابل للضغط.
+     بيتكلم مع مين: مع TypeAdapter.
+     أهم حاجة ممكن تتعدل فيه: الأنواع من PresetData.java — ✏️ هنا تضيف نوع جديد: ضيفه هناك. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/CardStyle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/space_8">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/space_16">
+
+        <!-- اسم النوع (الجانب الأيمن في RTL) -->
+        <TextView
+            android:id="@+id/typeName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
+            android:textColor="@color/on_surface"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- السهم الصغير (chevron) — في آخر الكارت (يسار في RTL)، جوه حدود الكارت. -->
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center_vertical"
+            android:contentDescription="@string/types"
+            android:src="@drawable/ic_chevron" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

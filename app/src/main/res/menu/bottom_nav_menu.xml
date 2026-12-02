@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bottom_nav_menu.xml
+     الملف ده بيعمل إيه: عناصر شريط التنقل السفلي — 3 تابات ثابتة (من اليمين لليسار في RTL): الفروع / الحاسبة / الإعدادات.
+     بيتكلم مع مين: مع BottomNavigationView في activity_main و activity_calculator و activity_settings.
+     أهم حاجة ممكن تتعدل فيه: ترتيب التابات أو أيقوناتها — ✏️ عدّل هنا لو حبيت تغيّر تاب.
+     ⚠️ الـ IDs دي (nav_branches / nav_calculator / nav_settings) بيستخدمها الكود للتنقل، متغيّرهاش من غير ما تعدّل الكود معاها. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- تاب الفروع — التاب الرئيسي -->
+    <item
+        android:id="@+id/nav_branches"
+        android:icon="@drawable/ic_store"
+        android:title="@string/branches" />
+    <!-- تاب الحاسبة -->
+    <item
+        android:id="@+id/nav_calculator"
+        android:icon="@drawable/ic_calculator"
+        android:title="@string/calculator" />
+    <!-- تاب الإعدادات -->
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/settings" />
+</menu>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- item_competitor.xml
+     الملف ده بيعمل إيه: كارت منافس واحد صغير (عرض 140dp) في شريط أسعار المنافسين — نقطة لون + اسم المنافس + السعر.
+     بيتكلم مع مين: مع CompetitorAdapter.
+     أهم حاجة ممكن تتعدل فيه: عرض الكارت (140dp) ولون النقطة (bg_dot) — الكود بيغيّر لون النقطة لكل منافس.
+     ⚠️ للقراءة فقط: مفيش ضغط، مفيش فرق أو نسب أو مقارنة. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/CardStyle"
+    android:layout_width="140dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/space_8">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_12">
+
+        <!-- نقطة اللون — دائرة 16dp من bg_dot.xml، والكود بيغيّر لونها لكل منافس. -->
+        <View
+            android:id="@+id/colorDot"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:background="@drawable/bg_dot" />
+
+        <!-- اسم المنافس (مثال: كريستال) -->
+        <TextView
+            android:id="@+id/competitorName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:textColor="@color/on_surface"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- سعر المنافس — Bold بلون primary -->
+        <TextView
+            android:id="@+id/competitorPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:textColor="@color/primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

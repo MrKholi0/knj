@@ -1,0 +1,11 @@
+// build.gradle (الجذر - Root)
+// الملف ده بيعمل إيه: ملف بناء الجذر، بيحدد إصدار Android Gradle Plugin اللي كل الموديولات هتستخدمه.
+// بيتكلم مع مين: مع settings.gradle ومع app/build.gradle.
+// أهم حاجة ممكن تتعدل فيه: رقم إصدار الـ AGP، وده مربوط بإصدار Gradle في الـ workflow.
+
+// plugins: بنسجّل إضافة أندرويد هنا بس من غير ما نطبّقها (apply false).
+// التطبيق الفعلي بيحصل في app/build.gradle، هنا بس بنثبّت الإصدار.
+// ✏️ عدّل هنا لو حبيت تحدّث إصدار Android Gradle Plugin، ولازم يكون متوافق مع Gradle 8.7
+plugins {
+    id 'com.android.application' version '8.5.0' apply false
+}

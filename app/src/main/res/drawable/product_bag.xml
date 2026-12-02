@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- product_bag.xml
+     الملف ده بيعمل إيه: صورة Placeholder لكيس المكرونة.
+     بيتكلم مع مين: مع ProductPhotos.java.
+     أهم حاجة ممكن تتعدل فيه: الصورة نفسها.
+     ✏️ هنا تغيّر الصورة: استبدل الملف ده بصورة المنتج الحقيقية بنفس الاسم. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- ثنية الكيس العلوية -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M36,22h48v12H36z" />
+    <!-- جسم الكيس -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M32,34h56v62c0,4 -3,8 -8,8H40c-4,0 -8,-4 -8,-8z" />
+    <!-- ملصق الكيس -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,56h40v28H40z" />
+</vector>

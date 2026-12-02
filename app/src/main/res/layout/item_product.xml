@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- item_product.xml
+     الملف ده بيعمل إيه: كارت منتج واحد في الشبكة — فيه 4 حاجات بس: صورة، اسم، الحجم، السعر الحالي.
+     التقسيم: منطقة الصورة فوق، وبعدين الاسم في النص، وبعدين سطر أفقي واحد:
+     Chip الحجم (يمين) + Pill السعر (يسار) جنب بعض على نفس السطر.
+     بيتكلم مع مين: مع ProductAdapter.
+     أهم حاجة ممكن تتعدل فيه: حجم الصورة من dimens.xml (product_image_size).
+     ⚠️ ممنوع تضيف أي حاجة تانية للكارت (لا badges ولا تواريخ ولا أزرار) — المواصفات بتقول 4 حاجات بس. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/CardStyle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/space_8">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_12">
+
+        <!-- منطقة الصورة — زي ما كانت في الأول (v7.7): إطار عريض قصير،
+             والصورة جوّاه صغيرة وكاملة في النص (centerInside).
+             ✏️ هنا تغيّر الصورة: الصورة بتيجي من ProductPhotos.java حسب المنتج.
+             ⚠️ رجّعنا الشكل ده بطلب محمد (v7.14): الإزازة بتبان صغيرة وكاملة
+             زي الصورة اللي بعتها، والخلفية شفافة (الصور PNG شفافة من v7.8)
+             فمفيش خلفية بيضا ولا سودا — اللي باين حوالين الإزازة هو الأخضر
+             الفاتح بتاع الإطار نفسه. متكبّرش الصورة (الصورة الكبيرة
+             بتلمس الحرف وبتتقصّ من تحت). -->
+        <ImageView
+            android:id="@+id/productImage"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="@drawable/bg_product_image"
+            android:padding="@dimen/space_8"
+            android:scaleType="centerInside"
+            android:src="@drawable/product_bottle" />
+
+        <!-- اسم المنتج — في النص -->
+        <TextView
+            android:id="@+id/productName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_8"
+            android:gravity="center"
+            android:textColor="@color/on_surface"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold" />
+
+        <!-- سطر الحجم والسعر — على نفس السطر: الحجم يمين (Chip رمادي)،
+             والسعر يسار (Pill أخضر مزرق Bold)، وبينهم فراغ. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:orientation="horizontal">
+
+            <!-- الحجم (مثال: 1 لتر) — Chip رمادي صغير -->
+            <TextView
+                android:id="@+id/productSize"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_size_chip"
+                android:paddingStart="@dimen/space_8"
+                android:paddingEnd="@dimen/space_8"
+                android:paddingTop="@dimen/space_4"
+                android:paddingBottom="@dimen/space_4"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="@dimen/text_secondary" />
+
+            <!-- فراغ مرن بيدفع السعر للطرف التاني -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- السعر الحالي — Pill أخضر مزرق Bold -->
+            <TextView
+                android:id="@+id/productPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_price_pill"
+                android:paddingStart="@dimen/space_12"
+                android:paddingEnd="@dimen/space_12"
+                android:paddingTop="@dimen/space_4"
+                android:paddingBottom="@dimen/space_4"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/text_body"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

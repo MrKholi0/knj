@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- nav_fade_out.xml
+     الملف ده بيعمل إيه: أنيميشن خروج الشاشة القديمة في التنقل بين التابات —
+     الشاشة بتختفي بتدرّج سريع (من معتم لشفاف) في 150 مللي ثانية،
+     في نفس لحظة دخول الشاشة الجديدة (cross-fade) فالتبديل يبان سلس
+     وشريط التنقل يبان ثابت مكانه.
+     بيتكلم مع مين: مع BaseActivity.setupNavItem (overridePendingTransition
+     بعد startActivity)، ومع nav_fade_in.xml (دخول الشاشة الجديدة).
+     ✏️ عدّل هنا لتغيير سرعة الأنيميشن: غيّر android:duration
+     (لازم يبقى نفس رقم nav_fade_in عشان الدخول والخروج يخلصوا مع بعض). -->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="150"
+    android:fromAlpha="1.0"
+    android:toAlpha="0.0" />

@@ -1,0 +1,70 @@
+# .github/workflows/build.yml
+# الملف ده بيعمل إيه: بيخلي GitHub يبني الـ APK لوحده أوتوماتيك كل مرة ترفع فيها تعديل.
+# بيتكلم مع مين: مع GitHub Actions ومع ملفات Gradle بتاعت المشروع.
+# أهم حاجة ممكن تتعدل فيه: اسم الـ Artifact، وإصدار JDK / Gradle.
+# إزاي تستخدمه: ارفع المشروع على GitHub، افتح تبويب Actions، استنى العلامة الخضراء، وحمّل الـ APK.
+# ملحوظة مهمة: النسخة دي متصلّحة — خطوة android-actions/setup-android@v3 اتشالت،
+# لأنها كانت بتحاول توافق على تراخيص الـ SDK بشكل تفاعلي (بتستنى حد يكتب y)
+# فكانت بتفشل في GitHub. بدلها بنستخدم الـ SDK الجاهز أصلاً في جهاز ubuntu-latest
+# وبنوافق على التراخيص بأمر yes التلقائي (مش تفاعلي).
+
+# name: اسم الـ workflow اللي بيظهر في تبويب Actions.
+name: Build APK
+
+# on: إمتى يشتغل الـ workflow؟
+# push: على أي رفع (push) لأي فرع.
+# workflow_dispatch: وكمان يدوياً من زرار Run workflow في GitHub.
+on:
+  push:
+  workflow_dispatch:
+
+# jobs: الشغلانات اللي هتتنفذ. عندنا شغلانة واحدة اسمها build.
+jobs:
+  build:
+    # runs-on: نوع الجهاز اللي هيبني عليه. ubuntu-latest يعني لينكس حديث على GitHub،
+    # وبييجي معاه Android SDK جاهز في /usr/local/lib/android/sdk.
+    runs-on: ubuntu-latest
+    steps:
+      # الخطوة 1: تنزيل كود المشروع من المستودع.
+      - uses: actions/checkout@v4
+      # الخطوة 2: تجهيز Java 17 (Temurin) عشان Gradle 8.7 بيحتاج JDK 17.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      # الخطوة 3: تجهيز Android SDK — بنستخدم الـ SDK الجاهز في الجهاز،
+      # وبنوافق على كل التراخيص تلقائياً بأمر yes (من غير ما نستنى حد يكتب حاجة)،
+      # وبنتأكد إن منصة Android 34 وأدوات البناء بتاعتها موجودة.
+      - name: Set up Android SDK
+        run: |
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          echo "/usr/local/lib/android/sdk/platform-tools" >> $GITHUB_PATH
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
+      # الخطوة 4: تجهيز Gradle 8.7 (من غير ما نرفع ملفات الـ Wrapper).
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+      # الخطوة 5: أمر البناء نفسه، بيطلع APK للتجربة (debug).
+      - run: gradle assembleDebug
+      # الخطوة 6: رفع الـ APK الناتج كـ Artifact عشان تحمّله من صفحة الـ Run.
+      # اسمه app-debug-apk، وتلاقيه في تبويب Actions > آخر Run > Artifacts.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      # --- خطوة اختيارية: بناء نسخة release موقّعة ---
+      # دي معلّقة ومش بتشتغل افتراضياً. لو عايز تفعّلها:
+      # 1) اعمل Keystore على جهازك (راجع README قسم "نسخة Release موقّعة").
+      # 2) ضيف الـ Secrets دي في GitHub: Settings > Secrets > Actions:
+      #    KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+      # 3) فكّ التعليق عن الخطوات دي وبدّل assembleDebug بـ assembleRelease.
+      # - name: Decode keystore
+      #   run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > release.keystore
+      # - run: gradle assembleRelease -PkeystoreFile=release.keystore -PkeystorePassword=${{ secrets.KEYSTORE_PASSWORD }} -PkeyAlias=${{ secrets.KEY_ALIAS }} -PkeyPassword=${{ secrets.KEY_PASSWORD }}
+      # - uses: actions/upload-artifact@v4
+      #   with:
+      #     name: app-release-apk
+      #     path: app/build/outputs/apk/release/app-release.apk

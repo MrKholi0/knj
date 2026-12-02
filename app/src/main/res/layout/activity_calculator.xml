@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- activity_calculator.xml
+     الملف ده بيعمل إيه: حاسبة المساحة — إجمالي الأزايز + النسبة % = عدد الأزايز.
+     بيتكلم مع مين: مع CalculatorActivity.
+     أهم حاجة ممكن تتعدل فيه: النتيجة = round-down(الإجمالي × النسبة / 100) — المعادلة في الكود، مش هنا.
+     ⚠️ الحاسبة مش بتحفظ نتائج، ومش مرتبطة بفرع معين (العنوان الفرعي بيعرض الفرع الحالي بس).
+     ⚠️ شريط التنقل السفلي: نسخة موحّدة من include_bottom_nav.xml (نفس الحجم والمكان
+     في كل الصفحات) — المحتوى فوقه في حاوية weight=1، والشريط ثابت تحت بعرض الشاشة كامل. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <!-- Section: محتوى الحاسبة (بياخد كل المساحة فوق شريط التنقل) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="@dimen/space_16">
+
+        <!-- Section: العنوان والوصف -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/primary"
+            android:textSize="@dimen/text_secondary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:text="@string/calculator_title"
+            android:textColor="@color/on_surface"
+            android:textSize="@dimen/text_title_large"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:text="@string/calculator_subtitle"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="@dimen/text_secondary" />
+
+        <!-- Section: كارت شرح استخدام الحاسبة — بيعرف المستخدم الحاسبة
+             بتعمل إيه وخطوات استخدامها (النص من strings.xml: calculator_how_*). -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/CardStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            app:cardBackgroundColor="@color/photo_box">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_16">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/calculator_how_title"
+                    android:textColor="@color/primary"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:text="@string/calculator_how_body"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="@dimen/text_secondary" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Section: الفرع الحالي (العنوان الفرعي — الكود بيملاه) -->
+        <TextView
+            android:id="@+id/branchText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="14sp" />
+
+        <!-- Section: مدخل إجمالي عدد الأزايز -->
+        <EditText
+            android:id="@+id/totalEdit"
+            android:textAlignment="viewStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:background="@drawable/bg_input"
+            android:hint="@string/total_bottles_hint"
+            android:inputType="number"
+            android:minHeight="@dimen/button_height"
+            android:padding="@dimen/space_16"
+            android:textColor="@color/on_surface"
+            android:textColorHint="@color/on_surface_variant" />
+
+        <!-- Section: مدخل النسبة % (من 0 إلى 100) -->
+        <EditText
+            android:id="@+id/percentEdit"
+            android:textAlignment="viewStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:background="@drawable/bg_input"
+            android:hint="@string/percentage_hint"
+            android:inputType="numberDecimal"
+            android:minHeight="@dimen/button_height"
+            android:padding="@dimen/space_16"
+            android:textColor="@color/on_surface"
+            android:textColorHint="@color/on_surface_variant" />
+
+        <!-- Section: زر احسب -->
+        <Button
+            android:id="@+id/calculateButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:backgroundTint="@color/primary"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/calculate"
+            android:textColor="@color/white" />
+
+        <!-- Section: النتيجة — كبيرة Bold بلون primary (الكود بيملاها) -->
+        <TextView
+            android:id="@+id/resultText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/space_24"
+            android:textColor="@color/primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <!-- Section: سطر الشرح (مثال: "٥٠٪ من ١٠٠ أزازة = ٥٠ أزازة") — الكود بيملاه. -->
+        <TextView
+            android:id="@+id/explainText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/space_8"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+    <!-- Section: شريط التنقل السفلي الموحّد -->
+    <include layout="@layout/include_bottom_nav" />
+
+</LinearLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_nav_item_active.xml
+     الملف ده بيعمل إيه: خلفية التاب النشط جوه شريط التنقل — Pill أخضر مزرق (من غير حد).
+     بيتكلم مع مين: مع nav_item_bg.xml (الـ selector بتاع التابات).
+     ✏️ عدّل هنا لتغيير لون الـ Pill بتاع التاب النشط. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/nav_active_pill" />
+    <corners android:radius="24dp" />
+</shape>

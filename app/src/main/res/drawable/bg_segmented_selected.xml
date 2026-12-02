@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_segmented_selected.xml
+     الملف ده بيعمل إيه: خلفية الخيار المختار في التبديل (شركة / منافسين) — أخضر مزرق أساسي.
+     بيتكلم مع مين: مع ProductGridActivity (الكود بيبدّل الخلفية دي حسب الاختيار).
+     ✏️ عدّل هنا لتغيير لون الخيار المختار. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/primary" />
+    <corners android:radius="24dp" />
+</shape>

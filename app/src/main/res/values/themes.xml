@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- themes.xml
+     الملف ده بيعمل إيه: ثيم التطبيق كله (فاتح بس، مفيش Dark Mode في النسخة الأولى).
+     بيتكلم مع مين: مع AndroidManifest.xml ومع colors.xml ومع كل الشاشات.
+     أهم حاجة ممكن تتعدل فيه: الألوان الأساسية والخط. -->
+<resources>
+    <!-- Theme.PriceTracker: الثيم الرئيسي، مبني على Material 3 الفاتح من غير ActionBar.
+         الـ Bottom Navigation والـ Toolbar بيتعملوا يدوياً في الـ Layouts. -->
+    <style name="Theme.PriceTracker" parent="Theme.Material3.Light.NoActionBar">
+        <!-- colorPrimary: اللون الأساسي، بييجي من colors.xml. -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- colorSecondaryContainer: خلفية الـ pill والعنصر النشط في الـ Bottom Navigation. -->
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_surface</item>
+        <!-- android:windowBackground: خلفية كل الشاشات. -->
+        <item name="android:windowBackground">@color/background</item>
+        <!-- شاشة افتتاح النظام (Android 12+): دي شاشة الافتتاح الوحيدة في التطبيق.
+             بتظهر اللوجو على خلفية بلون splash_bg، واللوجو نفسه قاعد على
+             دايرة بلون splash_logo_bg (خلفية للّوجو عشان يبان أوضح).
+             لون الشاشة ولون خلفية اللوجو بيتغيّروا من colors.xml
+             (splash_bg و splash_logo_bg) — واللوجو نفسه ملف PNG
+             (drawable-nodpi/logo.png) مش بيتعدل ولا بيتأثر.
+             ✏️ لو حبيت تغيّر اللوجو: بدّل ملف logo.png في drawable-nodpi.
+             (الخصائص دي بتتطبق على Android 12 والأحدث بس، وبتتجاهلها النسخ الأقدم.) -->
+        <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/logo</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_logo_bg</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorOutline">@color/outline</item>
+        <!-- الأزرار الأساسية: استدارة 16dp وارتفاع 56dp (التصميم المعتمد v6).
+             ✏️ لو حبيت أزرار مستديرة تماماً (Pill) غيّر cornerRadius لـ 28dp هنا. -->
+        <item name="buttonStyle">@style/Widget.PriceTracker.Button</item>
+        <item name="materialButtonStyle">@style/Widget.PriceTracker.Button</item>
+        <!-- الخط: Cairo مضمّن في res/font/ (cairo_regular / medium / bold).
+             ✏️ لو حبيت تغيّر الخط، بدّل ملفات الـ .ttf في res/font/ بنفس الأسماء. -->
+        <item name="android:fontFamily">@font/cairo</item>
+        <item name="fontFamily">@font/cairo</item>
+    </style>
+
+    <!-- CardStyle: ستايل الكروت الموحد (استدارة 20dp وظل خفيف). -->
+    <style name="CardStyle" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/card_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+    </style>
+
+    <!-- Widget.PriceTracker.Button: ستايل الأزرار الأساسية الموحد
+         (استدارة 16dp وارتفاع 56dp ونص 16sp — التصميم المعتمد v6).
+         ✏️ الأزرار الصغيرة (مثلاً زرار "تغيير" في تفاصيل المنتج) بتتجاوز
+         الارتفاع ده بـ android:minHeight في الـ Layout بتاعها. -->
+    <style name="Widget.PriceTracker.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">@dimen/button_radius</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textSize">@dimen/text_body</item>
+    </style>
+</resources>

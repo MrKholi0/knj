@@ -1,0 +1,79 @@
+// app/build.gradle
+// الملف ده بيعمل إيه: ده أهم ملف بناء، بيحدد إصدار الأندرويد، اسم الحزمة، والمكتبات اللي التطبيق بيستخدمها.
+// بيتكلم مع مين: مع AndroidManifest.xml ومع كل كود جافا في التطبيق.
+// أهم حاجة ممكن تتعدل فيه: الـ applicationId (اسم الحزمة)، والـ versionName (رقم النسخة)، والمكتبات.
+
+// plugins: بنطبّق إضافة تطبيق أندرويد على الموديول ده.
+plugins {
+    id 'com.android.application'
+}
+
+// android: كل إعدادات الأندرويد هنا.
+android {
+    // ✏️ عدّل هنا لتغيير الـ package name (لازم يتغير في 3 أماكن مع بعض:
+    // 1) السطر ده، 2) applicationId تحت، 3) مجلد الكود java/com/savola/shelf)
+    namespace 'com.savola.shelf'
+
+    // compileSdk 34: إصدار Android SDK اللي بنبني عليه. لازم يكون 34 عشان الـ workflow.
+    compileSdk 34
+
+    // buildFeatures: تفعيل توليد كلاس BuildConfig (في AGP 8+ متوقف افتراضياً).
+    // SettingsActivity بيستخدم BuildConfig.VERSION_NAME لعرض رقم النسخة في "عن التطبيق"،
+    // ومن غير السطر ده البناء بيفشل بالخطأ: cannot find symbol BuildConfig.
+    // ✏️ لو شلت استخدام BuildConfig من الكود، تقدر تشيل البلوك ده.
+    buildFeatures {
+        buildConfig true
+    }
+
+    // defaultConfig: الإعدادات الافتراضية للتطبيق.
+    defaultConfig {
+        // ✏️ هنا تغيّر اسم الحزمة اللي بيظهر في المتجر وعلى الموبايل، لازم يبقى فريد.
+        applicationId "com.savola.shelf"
+        // minSdk 24: أقل أندرويد التطبيق يشتغل عليه (Android 7.0). أقل من كده مش هينزل.
+        minSdk 24
+        // targetSdk 34: الإصدار اللي التطبيق متظبط عليه (Android 14).
+        targetSdk 34
+        // versionCode: رقم داخلي بيزيد مع كل نسخة جديدة (1، 2، 3...). لازم يزيد عشان التحديث يتقبل.
+        // ⚠️ لازم يزيد مع كل نسخة جديدة (v7.15 بقى 13) — لو فضل زي ما هو،
+        // الموبايل ممكن يرفض التحديث أو يفتكر إنها نفس النسخة القديمة.
+        versionCode 13
+        // ✏️ عدّل هنا لتغيير رقم النسخة اللي المستخدم بيشوفها في "عن التطبيق".
+        // الرقم ده بيظهر في الإعدادات (رقم النسخة: 7.15) عشان تعرف النسخة
+        // المتثبتة على الموبايل من غير تخمين — زوّده مع كل نسخة جديدة.
+        versionName "7.15"
+    }
+
+    // buildTypes: إعدادات نسخة الـ debug و الـ release.
+    buildTypes {
+        release {
+            // minifyEnabled false: مش بنصغّر الكود في النسخة الأولى عشان لو حصل خطأ يبقى واضح.
+            // لو فعّلتها لازم تظبط proguard-rules.pro.
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // compileOptions: بنقول لـ Java إننا بنستخدم Java 17.
+    // لازم يفضل VERSION_17 عشان الـ workflow بيستخدم JDK 17.
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// dependencies: المكتبات اللي التطبيق محتاجها. كل سطر مكتبة بإصدارها.
+// ✏️ لو حبيت تحدّث مكتبة، غيّر رقم الإصدار هنا بس.
+dependencies {
+    // appcompat: مكتبة التوافق الأساسية لأندرويد، بتخلي المميزات الحديثة تشتغل على الأجهزة القديمة.
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    // material: مكونات Material 3 (الأزرار والكروت والـ Bottom Navigation).
+    implementation 'com.google.android.material:material:1.12.0'
+    // recyclerview: القوائم والشبكات (قائمة الفروع وشبكة المنتجات وسجل الأسعار).
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    // room-runtime: قاعدة البيانات المحلية (كل بيانات الأسعار والفروع والمنتجات).
+    implementation 'androidx.room:room-runtime:2.6.1'
+    // room-compiler: مولّد الكود بتاع Room، بيشتغل وقت البناء بس (annotationProcessor).
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+    // work-runtime: الـ WorkManager، مسؤول عن إشعار الصلاحية كل 24 ساعة.
+    implementation 'androidx.work:work-runtime:2.9.0'
+}

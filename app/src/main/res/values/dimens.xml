@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- dimens.xml
+     الملف ده بيعمل إيه: كل المسافات والأحجام في مكان واحد (شبكة 8dp).
+     بيتكلم مع مين: مع كل الـ Layouts.
+     أهم حاجة ممكن تتعدل فيه: أي مسافة، غيّر القيمة هنا وهتتغير في كل الشاشات. -->
+<resources>
+    <!-- spacing: شبكة 8dp الأساسية. كل المسافات مضاعفات 8. -->
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+    <!-- card_radius: استدارة الكروت (20dp حسب التصميم المعتمد v6). -->
+    <dimen name="card_radius">20dp</dimen>
+    <!-- card_elevation: ظل الكارت، خفيف جداً. -->
+    <dimen name="card_elevation">1dp</dimen>
+    <!-- button_radius: استدارة الأزرار الأساسية (16dp حسب التصميم المعتمد v6). -->
+    <dimen name="button_radius">16dp</dimen>
+    <!-- سلم الخطوط المعتمد (v6): العنوان الكبير 30sp، عناوين الأقسام 18sp،
+         النص العادي 16sp، الثانوي 14sp، الصغير 12sp. -->
+    <dimen name="text_title_large">30sp</dimen>
+    <dimen name="text_section">18sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="text_secondary">14sp</dimen>
+    <dimen name="text_small">12sp</dimen>
+    <!-- nav_height: ارتفاع شريط التنقل العائم (Pill). -->
+    <dimen name="nav_height">72dp</dimen>
+    <!-- nav_corner: استدارة شريط التنقل (نص الارتفاع = Pill كامل). -->
+    <dimen name="nav_corner">36dp</dimen>
+    <!-- button_height: ارتفاع الأزرار الأساسية (56dp حسب قواعد التصميم). -->
+    <dimen name="button_height">56dp</dimen>
+    <!-- touch_target: أقل ارتفاع مسموح لزر أو عنصر قابل للضغط (48dp). -->
+    <dimen name="touch_target">48dp</dimen>
+    <!-- product_image_size: حجم صورة المنتج في الشبكة. -->
+    <dimen name="product_image_size">120dp</dimen>
+    <!-- detail_image_size: حجم صورة المنتج في شاشة التفاصيل. -->
+    <dimen name="detail_image_size">180dp</dimen>
+</resources>

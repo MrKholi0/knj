@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- colors.xml
+     الملف ده بيعمل إيه: كل ألوان التطبيق في مكان واحد، أي شاشة أو كود بيستخدم لون بياخده من هنا.
+     بيتكلم مع مين: مع themes.xml ومع كل الـ Layouts والكود.
+     أهم حاجة ممكن تتعدل فيه: أي لون في الجدول تحت. -->
+<!-- ✏️ عدّل هنا لتغيير ألوان التطبيق: غيّر القيمة بس، والاسم يفضل زي ما هو عشان الكود ما يتكسرش. -->
+<resources>
+    <!-- primary: اللون الأساسي (الأزرار والعناوين والأسعار). أخضر مزرق غامق (التصميم الأخضر المزرق v7.4). -->
+    <color name="primary">#0F766E</color>
+    <!-- primary_dark: درجة أغمق من الأساسي، للضغط أو التدرج. -->
+    <color name="primary_dark">#134E4A</color>
+    <!-- accent_teal: التركوازي الساطع (شارة الشركة واللمسات المميزة). -->
+    <color name="accent_teal">#0D9488</color>
+    <!-- background: خلفية الشاشات كلها. رمادي مخضّر فاتح جداً. -->
+    <color name="background">#EFF4F2</color>
+    <!-- surface / white: خلفية الكروت. أبيض نقي. -->
+    <color name="surface">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <!-- on_surface: لون النص الأساسي على الكروت (عناوين وأسماء). -->
+    <color name="on_surface">#101828</color>
+    <!-- on_surface_variant: لون النص الثانوي (الأحجام والتواريخ الرمادي). -->
+    <color name="on_surface_variant">#5B6B80</color>
+    <!-- photo_box: خلفية مربع صورة المنتج. -->
+    <color name="photo_box">#E2F0EC</color>
+    <!-- secondary_container: خلفية الـ pill والشيب المختارة (سعر المنتج والشارة). -->
+    <color name="secondary_container">#D9EEE9</color>
+    <!-- pill_bg: خلفية الـ pill العادية (حاوية التبديل وخانة البحث). -->
+    <color name="pill_bg">#E7EEEA</color>
+    <!-- outline: لون الحدود الرفيعة حوالين الكروت والحقول. -->
+    <color name="outline">#D3DCD8</color>
+    <!-- accent: لون التحذير (مثلاً قرب انتهاء الصلاحية). -->
+    <color name="accent">#FFA000</color>
+    <!-- price_up_bg: خلفية وردي فاتح لـ Badge "السعر زاد". -->
+    <color name="price_up_bg">#FCE8E8</color>
+    <!-- price_up_text: نص أحمر لـ Badge "السعر زاد". -->
+    <color name="price_up_text">#B3261E</color>
+    <!-- price_down_bg: خلفية أخضر فاتح لـ Badge "السعر نزل". -->
+    <color name="price_down_bg">#E6F4EA</color>
+    <!-- price_down_text: نص أخضر لـ Badge "السعر نزل". -->
+    <color name="price_down_text">#137333</color>
+    <!-- price_same_bg: خلفية رمادي فاتح لـ Badge "ثابت". -->
+    <color name="price_same_bg">#F0F4F4</color>
+    <!-- price_same_text: نص رمادي لـ Badge "ثابت". -->
+    <color name="price_same_text">#5F6B6A</color>
+    <!-- success_text: نص أخضر لـ "متبقي X يوم". -->
+    <color name="success_text">#137333</color>
+    <!-- error_text: نص أحمر لـ "منتهي". -->
+    <color name="error_text">#B3261E</color>
+
+    <!-- ✏️ لون الـ Border بتاع كارت الفرع: غيّر القيمة دي بس وهيتغير
+         لون الحدود حوالين كل كروت الفروع في الشاشة الرئيسية والإعدادات. -->
+    <color name="branch_card_border">#E3E8EF</color>
+
+    <!-- ألوان سلاسل المتاجر: لون مميز لكل سلسلة (للوجو بتاعها في كارت الفرع).
+         ✏️ غيّر لون سلسلة من هنا، أو بدّل اللوجو نفسه من ChainData.java. -->
+    <color name="chain_fathallah">#ff9f00</color>
+    <color name="chain_gomla">#fe8200</color>
+    <color name="chain_beit_gomla">#fe9200</color>
+    <color name="chain_kheir_zaman">#6cbf47</color>
+    <color name="chain_metro">#154589</color>
+    <color name="chain_carrefour">#005bab</color>
+    <color name="chain_spinneys">#ffea0c</color>
+    <color name="chain_zahran">#eb1a23</color>
+    <color name="chain_default">#616161</color>
+
+    <!-- ألوان التصميم الأخضر المزرق (v7.4 — من نوفمبر 2026): -->
+    <!-- nav_bar_bg: خلفية شريط التنقل العائم (Pill) — أبيض. -->
+    <color name="nav_bar_bg">@color/white</color>
+    <!-- nav_active_pill: خلفية التاب النشط جوه الشريط (Pill أخضر مزرق). -->
+    <color name="nav_active_pill">@color/primary</color>
+    <!-- nav_active_text: نص وأيقونة التاب النشط (أبيض على الـ Pill الأخضر المزرق). -->
+    <color name="nav_active_text">@color/white</color>
+    <!-- nav_inactive_text: نص وأيقونة التابات غير النشطة (رمادي على الشريط الأبيض). -->
+    <color name="nav_inactive_text">#6B7A90</color>
+    <!-- size_chip_bg: خلفية Chip الحجم في كارت المنتج (رمادي فاتح جداً). -->
+    <color name="size_chip_bg">#EDF0F4</color>
+    <!-- credits_tonal_bg: خلفية كارت الـ Credits (أخضر مزرق غامق — الكارت بقى غامق). -->
+    <color name="credits_tonal_bg">@color/primary</color>
+    <!-- credits_role_text: لون سطر "صاحب التطبيق" على كارت الـ Credits الغامق (تركوازي فاتح). -->
+    <color name="credits_role_text">#A7E8DC</color>
+    <!-- warn_bg: خلفية كهرماني فاتح (مثلاً "ينتهي النهاردة"). -->
+    <color name="warn_bg">#FFF3E0</color>
+
+    <!-- ألوان شاشة الافتتاح (Splash — من v7.8): -->
+    <!-- ✏️ splash_bg: لون خلفية شاشة الافتتاح كلها — غيّر القيمة دي بس
+         وهيتغير لون الشاشة، واللوجو نفسه مش هيتأثر خالص (ملف PNG زي ما هو).
+         (بتتطبق على Android 12 والأحدث — النسخ الأقدم بتستخدم لون background.) -->
+    <color name="splash_bg">#EFF4F2</color>
+    <!-- ✏️ splash_logo_bg: لون الخلفية اللي ورا اللوجو نفسه (دايرة بيضاء
+         حوالين اللوجو في شاشة الافتتاح) — غيّرها لو حبيت اللوجو يبان
+         على لون تاني، واللوجو نفسه (PNG) مش هيتأثر. -->
+    <color name="splash_logo_bg">#FFFFFF</color>
+</resources>

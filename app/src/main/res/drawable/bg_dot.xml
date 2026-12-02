@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_dot.xml
+     الملف ده بيعمل إيه: شكل دائرة ملوّنة لنقطة لون المنافس في شريط أسعار المنافسين.
+     بيتكلم مع مين: مع item_competitor.xml.
+     أهم حاجة ممكن تتعدل فيه: اللون الافتراضي #0F766E — الكود بيغيّر لون النقطة لكل منافس. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#0F766E" />
+    <size
+        android:width="16dp"
+        android:height="16dp" />
+</shape>

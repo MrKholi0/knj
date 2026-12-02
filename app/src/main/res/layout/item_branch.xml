@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- item_branch.xml
+     الملف ده بيعمل إيه: كارت فرع واحد في القائمة — اسم الفرع (يمين) + سلسلته
+     تحته + لوجو السلسلة (يسار) + زرارا تعديل وحذف (مخفيين، بيظهروا بالضغط المطوّل).
+     بيتكلم مع مين: مع BranchAdapter (بيملا الاسم والسلسلة واللوجو، وبيتحكم في إظهار الأزرار).
+     أهم حاجة ممكن تتعدل فيه:
+     - لون الـ Border: بيتحسب في BranchAdapter من لون السلسلة (تلميح فاتح جداً
+       من لون لوجو السلسلة) — ✏️ غيّر درجة التفتيح من BranchAdapter (BORDER_LIGHTNESS).
+     - سماكة الـ Border: app:strokeWidth تحت (1dp).
+     - حجم اللوجو: 56dp — ✏️ عدّل هنا لو حبيت اللوجو أكبر أو أصغر.
+     ملحوظة RTL: الـ LinearLayout الأفقي بيرتّب أولاده من اليمين لليسار،
+     فالاسم أول ولد (بيظهر يمين)، واللوجو آخر ولد (بيظهر يسار). -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/CardStyle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/space_8"
+    app:strokeColor="@color/branch_card_border"
+    app:strokeWidth="1dp">
+
+    <!-- Section: صف الفرع -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/space_16">
+
+        <!-- Section: الاسم + السلسلة (الجانب الأيمن في RTL) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- اسم الفرع -->
+            <TextView
+                android:id="@+id/branchName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/on_surface"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- اسم سلسلة المتاجر (صغير ورمادي) — الكود بيملاه من Branch.chain -->
+            <TextView
+                android:id="@+id/chainText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <!-- زر تعديل الفرع — مخفي افتراضياً، بيظهر بالضغط المطوّل على الكارت -->
+        <ImageButton
+            android:id="@+id/editButton"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:layout_gravity="center_vertical"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/edit_branch"
+            android:src="@drawable/ic_edit"
+            android:visibility="gone" />
+
+        <!-- زر الحذف (مع تأكيد قبل الحذف — من الكود) — مخفي افتراضياً -->
+        <ImageButton
+            android:id="@+id/deleteButton"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:layout_gravity="center_vertical"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/delete_branch"
+            android:src="@drawable/ic_delete"
+            android:visibility="gone" />
+
+        <!-- Section: لوجو سلسلة المتاجر (الجانب الأيسر في RTL) -->
+        <!-- ✏️ اللوجو بييجي من ChainData.getLogoRes حسب سلسلة الفرع،
+             وملفات اللوجو نفسها في res/drawable/chain_*.xml -->
+        <ImageView
+            android:id="@+id/chainLogo"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/space_8"
+            android:background="@color/photo_box"
+            android:contentDescription="@string/branch_chain_label"
+            android:padding="@dimen/space_8"
+            android:scaleType="centerInside"
+            android:src="@drawable/chain_default" />
+
+        <!-- السهم الصغير (chevron) — في آخر الكارت (يسار في RTL)،
+             بيوضّح إن الكارت قابل للضغط. جوه حدود الكارت، مش برّه. -->
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/space_4"
+            android:contentDescription="@string/branches"
+            android:src="@drawable/ic_chevron" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,33 @@
+// settings.gradle
+// الملف ده بيعمل إيه: بيعرّف Gradle إن المشروع ده فيه موديول واحد اسمه app، وبيحدد منين يجيب المكتبات.
+// بيتكلم مع مين: مع build.gradle بتاع الجذر ومع app/build.gradle.
+// أهم حاجة ممكن تتعدل فيه: اسم المشروع في rootProject.name، وإضافة موديول جديد لو حبيت.
+// ⚠️ ترتيب البلوكات هنا إجباري من Gradle: لازم pluginManagement ييجي أول حاجة
+// في الملف (قبل أي سطر تنفيذي تاني)، وإلا البناء بيفشل بالخطأ:
+// "The pluginManagement {} block must appear before any other statements".
+
+// pluginManagement: بيقول لـ Gradle يجيب إضافات البناء (زي Android Gradle Plugin) منين.
+// google() لازم عشان مكتبات أندرويد، و mavenCentral() عشان باقي مكتبات جافا.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+// dependencyResolutionManagement: بيقول لكل الموديولات يجيبوا المكتبات منين.
+// FAIL_ON_PROJECT_REPOS معناها: ممنوع أي موديول يضيف مستودع لوحده، كله من هنا بس، عشان البناء يبقى ثابت.
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// ✏️ عدّل هنا لو عايز تغيّر اسم المشروع اللي بيظهر في Android Studio
+rootProject.name = "price-tracker"
+
+// include ':app': بيضمّن موديول التطبيق نفسه. لو عملت موديول تاني، ضيفه هنا سطر جديد.
+include ':app'

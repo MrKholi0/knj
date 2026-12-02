@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_search_field.xml
+     الملف ده بيعمل إيه: خلفية خانة البحث — رمادي فاتح مستديرة (Pill) من غير حد.
+     بيتكلم مع مين: مع activity_product_grid.xml و activity_category.xml و activity_type.xml.
+     ✏️ عدّل هنا لتغيير استدارة خانة البحث أو لونها. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/pill_bg" />
+    <corners android:radius="28dp" />
+</shape>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_product_image.xml
+     الملف ده بيعمل إيه: خلفية منطقة صورة المنتج في الكارت — أخضر فاتح جداً باستدارة 16dp.
+     بيتكلم مع مين: مع item_product.xml.
+     ✏️ عدّل هنا لتغيير لون خلفية الصورة أو استدارتها. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/photo_box" />
+    <corners android:radius="16dp" />
+</shape>

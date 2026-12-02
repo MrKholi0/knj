@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- activity_settings.xml
+     الملف ده بيعمل إيه: شاشة الإعدادات — عنوان كبير + قسم Credits أولاً،
+     وبعدين إدارة الفروع + الإشعارات + عن التطبيق + تصدير نسخة احتياطية.
+     بيتكلم مع مين: مع SettingsActivity، ومع CreditsData.java (بيانات قسم الـ Credits).
+     أهم حاجة ممكن تتعدل فيه: بيانات الـ Credits من CreditsData.java (القيم الافتراضية)
+     في الكود بس (مفيش تعديل من التطبيق)، ونص "عن التطبيق" من strings.xml (credits)،
+     ورقم النسخة بييجي من الكود.
+     ⚠️ شريط التنقل السفلي: نسخة موحّدة من include_bottom_nav.xml — برّه الـ ScrollView
+     وثابت تحت (نفس الحجم والمكان في كل الصفحات). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <!-- Section: المحتوى القابل للسكرول -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_16">
+
+            <!-- Section: العنوان الكبير -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/text_secondary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:text="@string/settings"
+                android:textColor="@color/on_surface"
+                android:textSize="@dimen/text_title_large"
+                android:textStyle="bold" />
+
+            <!-- Section: Credits — أول قسم في الصفحة -->
+            <!-- ✏️ الصورة والاسم والروابط الافتراضية بتتعدل من CreditsData.java
+                 (في الكود بس — مفيش تعديل من التطبيق).
+                 أي رابط فاضي في CreditsData الزرار بتاعه بيختفي لوحده من الكود. -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/CardStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                app:cardBackgroundColor="@color/credits_tonal_bg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_16">
+
+                    <!-- الصورة الشخصية / اللوجو — في النص، بحلقة بيضاء رفيعة.
+                         الصورة بورتريه (مقصوصة من الأشرطة السوداء — v7.8)،
+                         وبتتعرض centerCrop جوه دايرة (القص الدائري من الكود
+                         في SettingsActivity.bindCredits) عشان تملا الحلقة
+                         من غير ما أي زاوية تطلع برّاها. -->
+                    <ImageView
+                        android:id="@+id/creditsPhoto"
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
+                        android:background="@drawable/bg_photo_ring"
+                        android:contentDescription="@string/credits_title"
+                        android:padding="3dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/credits_photo" />
+
+                    <!-- الاسم — أبيض على الكارت الأخضر مزرق -->
+                    <TextView
+                        android:id="@+id/creditsName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_16"
+                        android:textColor="@color/white"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <!-- سطر تعريفي صغير — تركوازي فاتح على الكارت الأخضر مزرق -->
+                    <TextView
+                        android:id="@+id/creditsRole"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_8"
+                        android:textColor="@color/credits_role_text"
+                        android:textSize="@dimen/text_secondary" />
+
+                    <!-- زرار تعديل بياناتي اتشال (نوفمبر 2026 — v7.3):
+                         بيانات الـ Credits بتتكتب في الكود بس
+                         (CreditsData.java)، مش من التطبيق. -->
+
+                    <!-- روابط التواصل — أزرار كاملة العرض تحت بعض (رأسية)،
+                         كل زرار بأيقونته ولونه من نفس تصميم التطبيق
+                         (خلفية فاتحة ونص وأيقونة باللون الأساسي).
+                         أي رابط فاضي في CreditsData الزرار بتاعه بيختفي لوحده من الكود. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_16"
+                        android:orientation="vertical">
+
+                        <Button
+                            android:id="@+id/whatsappButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:backgroundTint="@color/secondary_container"
+                            android:minHeight="48dp"
+                            android:text="@string/credits_whatsapp"
+                            android:textColor="@color/primary"
+                            app:cornerRadius="20dp"
+                            app:icon="@drawable/ic_whatsapp"
+                            app:iconGravity="textStart"
+                            app:iconPadding="@dimen/space_8"
+                            app:iconTint="@color/primary" />
+
+                        <Button
+                            android:id="@+id/facebookButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_8"
+                            android:backgroundTint="@color/secondary_container"
+                            android:minHeight="48dp"
+                            android:text="@string/credits_facebook"
+                            android:textColor="@color/primary"
+                            app:cornerRadius="20dp"
+                            app:icon="@drawable/ic_facebook"
+                            app:iconGravity="textStart"
+                            app:iconPadding="@dimen/space_8"
+                            app:iconTint="@color/primary" />
+
+                        <Button
+                            android:id="@+id/instagramButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_8"
+                            android:backgroundTint="@color/secondary_container"
+                            android:minHeight="48dp"
+                            android:text="@string/credits_instagram"
+                            android:textColor="@color/primary"
+                            app:cornerRadius="20dp"
+                            app:icon="@drawable/ic_instagram"
+                            app:iconGravity="textStart"
+                            app:iconPadding="@dimen/space_8"
+                            app:iconTint="@color/primary" />
+
+                        <Button
+                            android:id="@+id/githubButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_8"
+                            android:backgroundTint="@color/secondary_container"
+                            android:minHeight="48dp"
+                            android:text="@string/credits_github"
+                            android:textColor="@color/primary"
+                            app:cornerRadius="20dp"
+                            app:icon="@drawable/ic_github"
+                            app:iconGravity="textStart"
+                            app:iconPadding="@dimen/space_8"
+                            app:iconTint="@color/primary" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Section: إدارة الفروع -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:text="@string/manage_branches"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/text_section"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/branchesRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginTop="@dimen/space_16" />
+
+            <Button
+                android:id="@+id/addBranchButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:backgroundTint="@color/primary"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/add_branch"
+                android:textColor="@color/white" />
+
+            <!-- Section: الإشعارات -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:text="@string/notifications"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/text_section"
+                android:textStyle="bold" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/notificationSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/enable_notifications"
+                android:textColor="@color/on_surface" />
+
+            <Button
+                android:id="@+id/testNotificationButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:backgroundTint="@color/primary"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/test_notification"
+                android:textColor="@color/white" />
+
+            <!-- Section: عن التطبيق -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:text="@string/about_app"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/text_section"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/aboutText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:text="@string/credits"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="@dimen/text_secondary" />
+
+            <!-- رقم النسخة — الكود بيملاه من BuildConfig (app_version). -->
+            <TextView
+                android:id="@+id/versionText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="@dimen/text_secondary" />
+
+            <!-- Section: تصدير نسخة احتياطية (اختياري) -->
+            <Button
+                android:id="@+id/exportButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:backgroundTint="@color/primary"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/export_backup"
+                android:textColor="@color/white" />
+
+            <!-- آخر نسخة احتياطية ناجحة — الكود بيملاه (أو "لم يتم التصدير بعد"). -->
+            <TextView
+                android:id="@+id/lastBackupText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/space_8"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="@dimen/text_small" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Section: شريط التنقل السفلي الموحّد (ثابت تحت، برّه السكرول) -->
+    <include layout="@layout/include_bottom_nav" />
+
+</LinearLayout>

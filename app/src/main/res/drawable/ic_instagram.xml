@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ic_instagram.xml
+     الملف ده بيعمل إيه: أيقونة إنستجرام مبسطة — مربع مستدير وجواه عدسة كاميرا ونقطة.
+     بيتكلم مع مين: مع activity_settings.xml (زرار الإنستجرام في قسم الـ Credits).
+     ✏️ اللون بييجي من الزرار نفسه (iconTint)، فالأيقونة هنا سوداء والزرار بيلوّنها. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- المربع المستدير (جسم الكاميرا). -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M7,3h10a4,4 0 0,1 4,4v10a4,4 0 0,1 -4,4H7a4,4 0 0,1 -4,-4V7a4,4 0 0,1 4,-4z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FF000000" />
+    <!-- عدسة الكاميرا (دايرة في النص). -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,8a4,4 0 1,0 0,8a4,4 0 1,0 0,-8z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FF000000" />
+    <!-- النقطة الصغيرة فوق على اليمين (فلاش الكاميرا). -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M17.3,5.4a1.4,1.4 0 1,0 0,2.8a1.4,1.4 0 1,0 0,-2.8z" />
+</vector>

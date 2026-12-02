@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- strings.xml
+     الملف ده بيعمل إيه: كل النصوص اللي المستخدم بيشوفها بالعربي في مكان واحد.
+     بيتكلم مع مين: مع كل الـ Layouts والكود.
+     أهم حاجة ممكن تتعدل فيه: أي نص، غيّره هنا بس، وممنوع تكتب نص عربي مباشرة في Layout أو Java. -->
+<resources>
+    <!-- ✏️ هنا تغيّر اسم التطبيق: غيّر السطر ده بس، وهيتغير في كل مكان (الأيقونة والإعدادات). -->
+    <string name="app_name">Savola Shelf</string>
+
+    <!-- شاشات عامة -->
+    <string name="branches">الفروع</string>
+    <string name="calculator">الحاسبة</string>
+    <string name="settings">الإعدادات</string>
+    <string name="categories">الأصناف</string>
+    <string name="types">الأنواع</string>
+    <string name="products">المنتجات</string>
+    <string name="search_hint">ابحث في كل المنتجات والأسعار...</string>
+    <string name="search_results">نتائج البحث</string>
+    <string name="no_results">مفيش نتائج مطابقة، جرّب كلمة تانية</string>
+    <string name="empty_branches">لسه مفيش فروع، ضيف أول فرع عشان تبدأ</string>
+    <string name="empty_products">لسه مفيش منتجات في الصنف ده</string>
+    <string name="empty_history">لسه مفيش أسعار مسجلة للمنتج ده</string>
+
+    <!-- الفروع -->
+    <string name="add_branch">إضافة فرع</string>
+    <!-- ✏️ عنوان مجموعة اختيار سلسلة المتاجر في حوار إضافة/تعديل الفرع. -->
+    <string name="branch_chain_label">سلسلة المتاجر</string>
+    <string name="edit_branch">تعديل الفرع</string>
+    <string name="delete_branch">حذف الفرع</string>
+    <string name="branch_name_hint">اسم الفرع، مثلاً: فرع المعادي</string>
+    <string name="branch_name">اسم الفرع</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="delete_branch_confirm">هتحذف الفرع ده وكل أسعار منتجاته وسجل الأسعار بتاعه؟ الإجراء ده مينفعش يتلغي.</string>
+    <string name="branch_required">ضيف فرع واحد على الأقل عشان تكمل</string>
+    <string name="setup_title">إعداد الفروع</string>
+    <string name="setup_subtitle">ضيف فروع المحل اللي هتلف عليها وتسجّل أسعارها</string>
+    <string name="continue_button">كمّل</string>
+
+    <!-- شبكة المنتجات -->
+    <string name="company_products">منتجات الشركة</string>
+    <string name="competitor_products">منتجات المنافسين</string>
+    <string name="company_badge">منتجات الشركة</string>
+    <string name="competitor_badge">المنافس</string>
+
+    <!-- تفاصيل المنتج -->
+    <string name="current_price">السعر الحالي</string>
+    <string name="production_date">تاريخ الإنتاج</string>
+    <string name="expiry_date">تاريخ الانتهاء</string>
+    <!-- سطر تحت تاريخ الانتهاء: بيوضح إن التاريخ اتحسب تلقائياً من الإنتاج + مدة الصلاحية. -->
+    <string name="shelf_life_info">يُحسب تلقائياً: تاريخ الإنتاج + %1$d يوم (مدة صلاحية المنتج)</string>
+    <string name="not_set">غير مسجّل</string>
+    <string name="days_left">متبقي %1$d يوم</string>
+    <string name="expired">منتهي</string>
+    <string name="expires_today">ينتهي النهاردة</string>
+    <string name="record_today_price">سجّل سعر النهاردة</string>
+    <string name="price_hint">اكتب السعر بالجنيه</string>
+    <string name="record_button">سجّل</string>
+    <string name="last_record">آخر تسجيل: %1$s ▪ %2$s</string>
+    <string name="price_history">سجل الأسعار</string>
+    <string name="price_up">▲ زاد %1$s</string>
+    <string name="price_down">▼ نزل %1$s</string>
+    <string name="price_same">ثابت</string>
+    <string name="competitor_prices_title">أسعار المنافسين (%1$s)</string>
+    <string name="price_saved">تم تسجيل السعر</string>
+    <string name="price_invalid">اكتب سعر صحيح أكبر من صفر</string>
+    <string name="today">النهاردة</string>
+    <string name="yesterday">أمس</string>
+
+    <!-- الحاسبة -->
+    <string name="calculator_title">حاسبة المساحة</string>
+    <string name="calculator_subtitle">احسب عدد الأزايز من نسبة المساحة</string>
+    <string name="total_bottles">إجمالي عدد الأزايز</string>
+    <string name="total_bottles_hint">مثلاً: 100</string>
+    <!-- ✏️ formatted="false" هنا عشان علامة % اللي في النص حرف عادي مش متغير تنسيق،
+         ومن غيرها البناء بيطلع تحذير "Multiple substitutions specified in non-positional format". -->
+    <string name="percentage" formatted="false">نسبته من المساحة %</string>
+    <string name="percentage_hint">من 0 إلى 100</string>
+    <string name="calculate">احسب</string>
+    <string name="result_bottles">%1$s أزازة</string>
+    <string name="result_explain">%1$s%% من %2$s أزازة = %3$s أزازة</string>
+    <string name="calc_invalid">اكتب عدد صحيح ونسبة من 0 إلى 100</string>
+    <!-- شرح استخدام الحاسبة (كارت الشرح في activity_calculator.xml). -->
+    <string name="calculator_how_title">الحاسبة دي بتعمل إيه؟</string>
+    <string name="calculator_how_body" formatted="false">بتحسب عدد الأزايز اللي تاخد نسبة معينة من مساحة الرف.\n1) اكتب إجمالي عدد الأزايز اللي عندك.\n2) اكتب النسبة % من المساحة.\n3) دوس "احسب" — النتيجة بتتقرب لتحت (مثلاً 50% من 100 أزازة = 50 أزازة).\nالحاسبة مش بتحفظ أي نتيجة.</string>
+    <string name="current_branch">الفرع الحالي: %1$s</string>
+
+    <!-- الإعدادات -->
+    <string name="manage_branches">إدارة الفروع</string>
+    <string name="notifications">الإشعارات</string>
+    <string name="enable_notifications">تفعيل إشعارات الصلاحية</string>
+    <string name="test_notification">جرّب الإشعار الآن</string>
+    <string name="notification_test_sent">تم إرسال إشعار تجريبي، شوف شريط الإشعارات</string>
+    <string name="notification_permission_needed">فعّل إذن الإشعارات من إعدادات الموبايل عشان التنبيه يوصلك</string>
+    <string name="about_app">عن التطبيق</string>
+    <string name="app_version">رقم النسخة: %1$s</string>
+    <string name="credits">Savola Shelf — تطبيق لتسجيل أسعار المنتجات في الفروع، يعمل بدون إنترنت.</string>
+    <string name="export_backup">تصدير نسخة احتياطية</string>
+    <string name="export_done">تم التصدير</string>
+    <string name="export_failed">تعذّر التصدير</string>
+
+    <!-- إشعار الصلاحية -->
+    <string name="expiry_channel_name">تنبيهات الصلاحية</string>
+    <string name="expiry_channel_desc">تنبيه لما منتج يقرب ينتهي خلال 7 أيام</string>
+    <string name="expiry_notification_title">منتجات قربت تنتهي (%1$d)</string>
+    <string name="expiry_notification_text">%1$s وغيرها في %2$s</string>
+    <string name="expiry_notification_single">%1$s في %2$s</string>
+
+    <!-- عملة -->
+    <string name="currency">ج.م</string>
+
+    <!-- قسم الـ Credits في الإعدادات -->
+    <string name="credits_title">Credits</string>
+    <!-- صيغة رابط الواتساب (الرقم بيتحط مكان %1$s من الكود) — متغيّرش الصيغة دي. -->
+    <string name="whatsapp_url_format">https://wa.me/%1$s</string>
+    <string name="credits_whatsapp">واتساب</string>
+    <string name="credits_facebook">فيسبوك</string>
+    <string name="credits_instagram">إنستجرام</string>
+    <string name="credits_github">GitHub</string>
+    <string name="credits_no_link">الرابط مش متاح</string>
+
+    <!-- نصوص الحوارات والإشعارات (أُضيفت مع ملفات الموارد) -->
+    <string name="dialog_add_branch">إضافة فرع جديد</string>
+    <string name="dialog_edit_branch">تعديل اسم الفرع</string>
+    <string name="branch_saved">تم حفظ الفرع</string>
+    <string name="branch_deleted">تم حذف الفرع</string>
+    <string name="notification_on">الإشعارات مفعّلة</string>
+    <string name="notification_off">الإشعارات متوقفة</string>
+
+    <!-- رجوع / تغيير (زرار الرجوع في التفاصيل وزرار تغيير تاريخ الإنتاج). -->
+    <string name="back">رجوع</string>
+    <string name="change">تغيير</string>
+
+    <!-- نصوص التصميم (من نوفمبر 2026): -->
+    <!-- عدد الفروع المسجلة (بصيغ عربية صحيحة: فرع واحد / فرعان / N فروع). -->
+    <string name="branches_count_one">فرع واحد مسجل</string>
+    <string name="branches_count_two">فرعان مسجلان</string>
+    <string name="branches_count_many">%1$d فروع مسجلة</string>
+    <!-- تلميح الضغطة المطوّلة تحت عنوان الفروع. -->
+    <string name="long_press_hint">اضغط مطولاً على أي فرع للتعديل أو الحذف</string>
+    <!-- عنوان شاشة تفاصيل المنتج. -->
+    <string name="product_details">تفاصيل المنتج</string>
+    <!-- التسمية الصغيرة فوق عنوان كارت تسجيل السعر. -->
+    <string name="record_today_eyebrow">تسجيل اليوم</string>
+    <!-- عدد المنتجات في سطر النتائج (بصيغ عربية صحيحة). -->
+    <string name="results_count_one">منتج واحد</string>
+    <string name="results_count_two">منتجان</string>
+    <string name="results_count_many">%1$d منتجات</string>
+    <!-- آخر تحديث للأسعار في الفرع (سطر النتائج في شبكة المنتجات). -->
+    <string name="last_update_today">آخر تحديث اليوم</string>
+    <string name="last_update_yesterday">آخر تحديث أمس</string>
+    <string name="last_update_date">آخر تحديث %1$s</string>
+    <!-- سطر آخر نسخة احتياطية تحت زرار التصدير. -->
+    <string name="last_backup">آخر نسخة احتياطية: %1$s</string>
+    <string name="no_backup_yet">لم يتم التصدير بعد</string>
+</resources>

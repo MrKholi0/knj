@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_price_pill.xml
+     الملف ده بيعمل إيه: خلفية Pill السعر الفاتح — أخضر فاتح جداً (النص الأخضر مزرق فوقه).
+     بيتكلم مع مين: مع item_product.xml (سعر المنتج في الشبكة).
+     ✏️ عدّل هنا لتغيير لون Pill السعر. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/secondary_container" />
+    <corners android:radius="16dp" />
+</shape>

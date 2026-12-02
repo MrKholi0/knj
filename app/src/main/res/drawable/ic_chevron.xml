@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ic_chevron.xml
+     الملف ده بيعمل إيه: أيقونة سهم صغير (chevron) بتشاور لقدّام — في العربي بتشاور شمال
+     (autoMirrored بيقلبها تلقائياً في RTL)، وبتتحط في آخر كارت الفرع / الصنف / النوع.
+     بيتكلم مع مين: مع item_branch.xml و item_category.xml و item_type.xml.
+     ✏️ عدّل هنا لتغيير لون السهم. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="true"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#3F4948"
+        android:pathData="M8.59,16.59L13.17,12 8.59,7.41 10,6l6,6 -6,6 -1.41,-1.41z" />
+</vector>

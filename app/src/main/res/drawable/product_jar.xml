@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- product_jar.xml
+     الملف ده بيعمل إيه: صورة Placeholder لبرطمان/علبة السمنة.
+     بيتكلم مع مين: مع ProductPhotos.java.
+     أهم حاجة ممكن تتعدل فيه: الصورة نفسها.
+     ✏️ هنا تغيّر الصورة: استبدل الملف ده بصورة المنتج الحقيقية بنفس الاسم. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- غطاء البرطمان -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M34,26h52v14H34z" />
+    <!-- جسم البرطمان -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M30,40h60v56c0,4 -3,8 -8,8H38c-4,0 -8,-4 -8,-8z" />
+    <!-- ملصق البرطمان -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,58h44v28H38z" />
+</vector>

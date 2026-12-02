@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- activity_main.xml
+     الملف ده بيعمل إيه: الشاشة الرئيسية — عنوان كبير (الفروع) + عدد الفروع المسجلة
+     + تلميح الضغطة المطوّلة + قائمة كروت الفروع + زر إضافة عائم فوق شريط التنقل.
+     بيتكلم مع مين: مع MainActivity.
+     أهم حاجة ممكن تتعدل فيه: ترتيب التابات من include_bottom_nav.xml.
+     ⚠️ الشاشة دي بنفس بنية صفحتي الحاسبة والإعدادات بالظبط (LinearLayout عمودي:
+     المحتوى فوق + شريط التنقل تحت عن طريق <include> من غير أي تجاوز للمقاسات)،
+     عشان شريط التنقل يبقى نفس الحجم والمكان والسلوك في كل صفحات البرنامج.
+     الـ FAB عائم فوق الشريط (FrameLayout): تحت على بُعد 104dp من تحت الشاشة
+     (ارتفاع الشريط 72dp + هوامشه 16+16dp) عشان ميغطيش الكروت ولا الشريط. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layoutDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <!-- Section: المحتوى + شريط التنقل (نفس بنية باقي الصفحات) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Section: العنوان الكبير -->
+        <LinearLayout
+            android:id="@+id/headerLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_16">
+
+            <!-- التسمية الصغيرة فوق العنوان (اسم التطبيق) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/text_secondary" />
+
+            <!-- العنوان الكبير -->
+            <TextView
+                android:id="@+id/titleText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:text="@string/branches"
+                android:textColor="@color/on_surface"
+                android:textSize="@dimen/text_title_large"
+                android:textStyle="bold" />
+
+            <!-- عدد الفروع المسجلة — الكود بيملاه (مثال: 4 فروع مسجلة) -->
+            <TextView
+                android:id="@+id/subtitleText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="@dimen/text_secondary" />
+
+            <!-- تلميح الضغطة المطوّلة (التعديل والحذف مخفيين ورا الضغطة المطوّلة) -->
+            <TextView
+                android:id="@+id/hintText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:drawableStart="@drawable/ic_edit"
+                android:drawablePadding="@dimen/space_8"
+                android:text="@string/long_press_hint"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <!-- Section: قائمة الفروع — بتاخد كل المساحة فوق شريط التنقل -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/branchesRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/space_8" />
+
+        <!-- Section: الحالة الفارغة — بتظهر بس لو مفيش فروع (بدل الشاشة البيضاء). -->
+        <TextView
+            android:id="@+id/emptyText"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/empty_branches"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="@dimen/text_body"
+            android:visibility="gone" />
+
+        <!-- Section: شريط التنقل السفلي الموحّد (Pill عائم — نفس الحجم والمكان
+             في كل الصفحات). التابات: الفروع / الحاسبة / الإعدادات. -->
+        <include layout="@layout/include_bottom_nav" />
+
+    </LinearLayout>
+
+    <!-- Section: زر إضافة فرع (عائم) — فوق شريط التنقل العائم.
+         ✏️ لون الزر من colors.xml (primary). -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/addBranchFab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="@dimen/space_16"
+        android:layout_marginBottom="104dp"
+        android:backgroundTint="@color/primary"
+        android:contentDescription="@string/add_branch"
+        app:srcCompat="@drawable/ic_add" />
+
+</FrameLayout>

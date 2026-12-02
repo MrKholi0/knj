@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ic_whatsapp.xml
+     الملف ده بيعمل إيه: أيقونة واتساب مبسطة — فقاعة محادثة وجواها سماعة تليفون.
+     بيتكلم مع مين: مع activity_settings.xml (زرار الواتساب في قسم الـ Credits).
+     ✏️ اللون بييجي من الزرار نفسه (iconTint)، فالأيقونة هنا سوداء والزرار بيلوّنها. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- فقاعة المحادثة: دايرة بخط رفيع + ذيل صغير تحت على الشمال. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,2.5a8.5,8.5 0 1,0 0,17a8.5,8.5 0 1,0 0,-17z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FF000000" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M6.4,17.4L3.6,21.6L9.4,19.8z" />
+    <!-- سماعة التليفون (أيقونة الاتصال) مصغّرة في نص الفقاعة. -->
+    <group
+        android:scaleX="0.42"
+        android:scaleY="0.42"
+        android:translateX="6.96"
+        android:translateY="5.96">
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z" />
+    </group>
+</vector>
